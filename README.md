@@ -151,8 +151,7 @@ ar-aging-credit-risk-dashboard/
 - Reporting: dashboard design, slicers, interaction control, documentation
 
 ## Disclosure
-The synthetic dataset was generated with the assistance of Claude, an AI assistant from Anthropic, which also helped with troubleshooting during development. The author built the Power BI model, measures and report pages, and reconciled the report outputs to the reference figures above.
-
+The synthetic dataset was generated with the assistance of AI tools, which also helped with troubleshooting during development. The author built the Power BI model, measures and report pages, and reconciled the report outputs to the reference figures above.
 ---
 
-**Author:** Ridoy Roy | **GitHub:** [github.com/ridoy-roy](https://github.com/ridoy-roy) | **LinkedIn:** _add your profile link_
+**Author:** Ridoy Roy | **GitHub:** [github.com/ridoy-roy](https://github.com/ridoy-roy) | **LinkedIn:**(https://www.linkedin.com/in/royridoy/)
