@@ -1,0 +1,151 @@
+Customer ID,Customer Name,Industry,City,Province,Sales Rep,Risk Rating,Payment Terms (Days),Credit Limit,Onboarding Date
+C001,Coastal Medical Supplies Inc,Medical & Pharma,Oakville,ON,Sofia Alvarez,Low,30,35000,2019-01-30
+C002,Juniper Chemicals Corp,Chemicals & Plastics,Brampton,ON,Daniel Nguyen,Low,30,185000,2024-01-21
+C003,Vertex Plastics Co,Chemicals & Plastics,Ottawa,ON,Priya Sharma,High,15,25000,2025-07-11
+C004,Rideau Pharma Distribution Inc,Medical & Pharma,London,ON,Sofia Alvarez,Low,60,95000,2021-04-26
+C005,Pinnacle Industrial Inc,Machinery,Kitchener,ON,Hannah Brooks,Low,30,10000,2021-06-11
+C006,Pinecrest Home Goods Co,Furniture & Home,Montreal,QC,Omar Haddad,Low,30,310000,2024-09-01
+C007,Maple Industrial Inc,Machinery,Oakville,ON,Sofia Alvarez,Low,45,60000,2022-11-02
+C008,Heritage Pharma Distribution Corp,Medical & Pharma,Burlington,ON,Sofia Alvarez,Low,60,10000,2022-05-26
+C009,Laurentian Chemicals Ltd,Chemicals & Plastics,Laval,QC,Priya Sharma,Low,30,10000,2025-08-11
+C010,Aurora Beverage Co Ltd,Food & Beverage,Windsor,ON,Jason Lee,Low,30,20000,2026-05-04
+C011,Stonegate Tech Components Corp,Electronics,Windsor,ON,Omar Haddad,Low,45,10000,2018-06-14
+C012,Harbourfront Retail Group Ltd,Retail & Wholesale,Laval,QC,Hannah Brooks,Medium,15,15000,2024-11-09
+C013,Aurora Building Supply Ltd,Building Materials,Hamilton,ON,Hannah Brooks,Low,45,10000,2019-06-27
+C014,Venture Foods Inc,Food & Beverage,Laval,QC,Hannah Brooks,Low,30,85000,2018-05-22
+C015,Stonegate Wholesale Corp,Retail & Wholesale,London,ON,Marc Tremblay,High,60,60000,2019-03-25
+C016,Summit Furniture Ltd,Furniture & Home,London,ON,Priya Sharma,High,45,130000,2018-05-26
+C017,Oakmont Tech Components Inc,Electronics,Laval,QC,Marc Tremblay,Medium,30,10000,2020-11-10
+C018,Clearwater Apparel Inc,Apparel & Textile,Toronto,ON,Priya Sharma,Low,30,30000,2020-12-07
+C019,Willow Creek Furniture Corp,Furniture & Home,Surrey,BC,Hannah Brooks,Medium,60,15000,2024-12-06
+C020,Zenith Wholesale Co,Retail & Wholesale,Winnipeg,MB,Priya Sharma,Low,60,10000,2023-03-05
+C021,Kingsway Lumber Inc,Building Materials,Ottawa,ON,Emily Carter,Low,45,15000,2024-02-16
+C022,Summit Motors Ltd,Automotive,Brampton,ON,Daniel Nguyen,Low,45,10000,2019-01-17
+C023,Fairview Electronics Co,Electronics,Kitchener,ON,Emily Carter,High,30,210000,2023-10-26
+C024,Granite Peak Furniture Corp,Furniture & Home,Vaughan,ON,Hannah Brooks,Medium,45,420000,2024-01-03
+C025,Maplewood Textiles Ltd,Apparel & Textile,Brampton,ON,Emily Carter,Medium,15,55000,2024-09-20
+C026,Highland Medical Supplies Corp,Medical & Pharma,Mississauga,ON,Omar Haddad,High,45,135000,2023-11-29
+C027,Meridian Chemicals Corp,Chemicals & Plastics,Quebec City,QC,Emily Carter,Low,60,85000,2025-02-22
+C028,Riverbend Apparel Ltd,Apparel & Textile,Laval,QC,Hannah Brooks,Medium,30,10000,2020-10-31
+C029,Orion Tech Components Ltd,Electronics,Burnaby,BC,Sofia Alvarez,Low,60,10000,2018-11-17
+C030,Apex Electronics Corp,Electronics,Edmonton,AB,Sofia Alvarez,Medium,45,125000,2024-03-24
+C031,Summit Lumber Co,Building Materials,Toronto,ON,Sofia Alvarez,Low,30,10000,2024-09-09
+C032,Sovereign Foods Co,Food & Beverage,Mississauga,ON,Sofia Alvarez,Low,45,10000,2022-09-10
+C033,Cascade Auto Parts Co,Automotive,Oakville,ON,Marc Tremblay,Low,15,10000,2026-05-30
+C034,Vantage Industrial Co,Machinery,Markham,ON,Daniel Nguyen,Low,15,10000,2023-08-05
+C035,Northline Medical Supplies Inc,Medical & Pharma,Edmonton,AB,Daniel Nguyen,Medium,60,40000,2019-11-06
+C036,Willow Creek Motors Co,Automotive,Toronto,ON,Emily Carter,Medium,30,20000,2018-11-29
+C037,Meridian Home Goods Corp,Furniture & Home,Windsor,ON,Daniel Nguyen,High,60,1005000,2024-01-10
+C038,Willow Creek Beverage Co Corp,Food & Beverage,Quebec City,QC,Omar Haddad,Low,30,10000,2019-05-28
+C039,Prairie Electronics Co,Electronics,Kitchener,ON,Daniel Nguyen,Low,30,10000,2021-09-22
+C040,Meadowbrook Motors Ltd,Automotive,Hamilton,ON,Marc Tremblay,Medium,30,10000,2024-12-13
+C041,Copperfield Furniture Co,Furniture & Home,Ottawa,ON,Priya Sharma,Low,30,10000,2018-07-01
+C042,Great Lakes Plastics Ltd,Chemicals & Plastics,Laval,QC,Priya Sharma,Medium,15,10000,2026-01-24
+C043,Landmark Medical Supplies Inc,Medical & Pharma,Brampton,ON,Omar Haddad,Medium,30,50000,2024-05-21
+C044,Meridian Furniture Co,Furniture & Home,Burnaby,BC,Omar Haddad,Low,30,10000,2025-12-27
+C045,Redwood Chemicals Co,Chemicals & Plastics,Vaughan,ON,Priya Sharma,Medium,15,20000,2018-09-14
+C046,Polar Beverage Co Inc,Food & Beverage,Windsor,ON,Hannah Brooks,High,15,10000,2026-01-15
+C047,Apex Textiles Co,Apparel & Textile,Burlington,ON,Hannah Brooks,Low,30,35000,2026-01-06
+C048,Zenith Electronics Corp,Electronics,Burlington,ON,Marc Tremblay,Low,30,50000,2024-10-08
+C049,Heritage Foods Ltd,Food & Beverage,Burnaby,BC,Priya Sharma,High,30,15000,2023-05-16
+C050,Summit Textiles Ltd,Apparel & Textile,Montreal,QC,Priya Sharma,Medium,30,70000,2023-12-06
+C051,Crescent Foods Co,Food & Beverage,Oakville,ON,Omar Haddad,Low,30,10000,2020-01-29
+C052,Bayview Auto Parts Inc,Automotive,London,ON,Jason Lee,High,60,30000,2020-10-17
+C053,Lionsgate Foods Corp,Food & Beverage,Markham,ON,Jason Lee,Low,30,10000,2021-01-22
+C054,Landmark Machinery Co,Machinery,Markham,ON,Sofia Alvarez,Medium,30,10000,2020-07-01
+C055,Cobalt Apparel Corp,Apparel & Textile,Winnipeg,MB,Hannah Brooks,High,45,10000,2025-01-08
+C056,Sterling Foods Ltd,Food & Beverage,Hamilton,ON,Omar Haddad,Low,30,175000,2024-11-29
+C057,Beacon Electronics Inc,Electronics,Vancouver,BC,Priya Sharma,Medium,45,145000,2024-05-10
+C058,Anchor Wholesale Co,Retail & Wholesale,London,ON,Hannah Brooks,Low,30,15000,2022-10-11
+C059,Orion Building Supply Corp,Building Materials,Oakville,ON,Priya Sharma,High,60,10000,2019-11-16
+C060,Cedar Ridge Plastics Ltd,Chemicals & Plastics,Quebec City,QC,Jason Lee,Medium,30,25000,2020-11-21
+C061,Westshore Wholesale Co,Retail & Wholesale,Kitchener,ON,Hannah Brooks,Low,30,10000,2025-05-16
+C062,Clearwater Foods Ltd,Food & Beverage,Surrey,BC,Daniel Nguyen,High,30,75000,2020-04-20
+C063,Crescent Retail Group Corp,Retail & Wholesale,Burlington,ON,Jason Lee,Low,30,10000,2025-09-27
+C064,Keystone Motors Inc,Automotive,Hamilton,ON,Omar Haddad,Medium,30,30000,2025-01-15
+C065,Kingsway Machinery Ltd,Machinery,Mississauga,ON,Sofia Alvarez,Medium,30,80000,2024-06-01
+C066,Trailhead Auto Parts Ltd,Automotive,Windsor,ON,Sofia Alvarez,Medium,45,10000,2020-09-20
+C067,Polar Medical Supplies Inc,Medical & Pharma,Vancouver,BC,Marc Tremblay,Medium,45,10000,2024-08-28
+C068,Clearwater Industrial Co,Machinery,Markham,ON,Marc Tremblay,High,30,10000,2018-05-03
+C069,Okanagan Beverage Co Ltd,Food & Beverage,Mississauga,ON,Priya Sharma,Medium,60,20000,2025-04-06
+C070,Zenith Auto Parts Co,Automotive,Toronto,ON,Priya Sharma,Low,30,40000,2024-04-05
+C071,Lionsgate Wholesale Inc,Retail & Wholesale,Hamilton,ON,Daniel Nguyen,Low,60,35000,2022-12-07
+C072,Lakeview Industrial Inc,Machinery,Brampton,ON,Priya Sharma,Medium,30,10000,2018-02-14
+C073,Highland Textiles Inc,Apparel & Textile,Burlington,ON,Sofia Alvarez,High,60,115000,2019-06-22
+C074,Bridgewater Textiles Corp,Apparel & Textile,Ottawa,ON,Priya Sharma,Low,30,10000,2019-07-30
+C075,Fairview Auto Parts Inc,Automotive,Vaughan,ON,Daniel Nguyen,High,45,10000,2023-06-20
+C076,Northline Electronics Co,Electronics,Ottawa,ON,Sofia Alvarez,Medium,60,20000,2018-07-13
+C077,Lionsgate Auto Parts Co,Automotive,Kitchener,ON,Marc Tremblay,Medium,30,10000,2024-04-29
+C078,Riverbend Foods Corp,Food & Beverage,Kitchener,ON,Marc Tremblay,Medium,30,85000,2024-11-04
+C079,Venture Electronics Inc,Electronics,Calgary,AB,Emily Carter,High,15,70000,2018-05-14
+C080,Cascade Building Supply Inc,Building Materials,Montreal,QC,Emily Carter,High,30,10000,2020-06-28
+C081,Coastal Medical Supplies Corp,Medical & Pharma,Burlington,ON,Daniel Nguyen,Low,45,10000,2025-05-14
+C082,Prairie Machinery Corp,Machinery,Winnipeg,MB,Daniel Nguyen,Low,45,45000,2025-07-27
+C083,Okanagan Wholesale Inc,Retail & Wholesale,Brampton,ON,Emily Carter,Medium,45,40000,2018-01-20
+C084,Apex Building Supply Inc,Building Materials,Calgary,AB,Sofia Alvarez,Medium,30,25000,2021-04-16
+C085,Oakmont Home Goods Co,Furniture & Home,Brampton,ON,Marc Tremblay,Medium,30,10000,2018-10-13
+C086,Landmark Medical Supplies Ltd,Medical & Pharma,Mississauga,ON,Hannah Brooks,Low,60,10000,2024-09-24
+C087,Lionsgate Foods Ltd,Food & Beverage,Windsor,ON,Emily Carter,Low,30,10000,2023-07-30
+C088,Northline Machinery Co,Machinery,Oakville,ON,Marc Tremblay,Low,60,10000,2018-10-29
+C089,Fairview Machinery Inc,Machinery,Quebec City,QC,Emily Carter,Medium,60,65000,2025-08-25
+C090,Titan Tech Components Ltd,Electronics,Toronto,ON,Jason Lee,Low,60,80000,2020-03-09
+C091,Venture Industrial Inc,Machinery,Montreal,QC,Emily Carter,Low,30,15000,2023-07-29
+C092,Lakeview Chemicals Inc,Chemicals & Plastics,Hamilton,ON,Hannah Brooks,Low,30,30000,2019-07-24
+C093,Cedar Ridge Motors Co,Automotive,Surrey,BC,Jason Lee,Low,30,10000,2024-05-17
+C094,Beacon Beverage Co Corp,Food & Beverage,Vancouver,BC,Daniel Nguyen,High,45,25000,2024-05-28
+C095,Harvest Medical Supplies Inc,Medical & Pharma,Edmonton,AB,Jason Lee,Low,45,10000,2020-12-08
+C096,Atlas Pharma Distribution Ltd,Medical & Pharma,Montreal,QC,Jason Lee,Medium,45,75000,2022-04-21
+C097,Evergreen Motors Ltd,Automotive,Hamilton,ON,Priya Sharma,Medium,60,10000,2025-09-07
+C098,Timberland Auto Parts Inc,Automotive,London,ON,Priya Sharma,Low,15,10000,2025-02-16
+C099,Keystone Wholesale Co,Retail & Wholesale,Surrey,BC,Emily Carter,Low,60,10000,2026-02-18
+C100,Okanagan Lumber Corp,Building Materials,Kitchener,ON,Emily Carter,Low,45,10000,2025-06-17
+C101,Maple Electronics Inc,Electronics,Calgary,AB,Priya Sharma,Medium,30,15000,2021-06-25
+C102,Ironbridge Auto Parts Ltd,Automotive,Markham,ON,Sofia Alvarez,Low,30,25000,2024-07-07
+C103,Pinecrest Furniture Ltd,Furniture & Home,Brampton,ON,Hannah Brooks,High,30,540000,2023-10-02
+C104,Redwood Medical Supplies Ltd,Medical & Pharma,Brampton,ON,Priya Sharma,Medium,45,10000,2018-05-22
+C105,Lakeview Electronics Co,Electronics,Brampton,ON,Sofia Alvarez,Medium,60,10000,2025-07-10
+C106,Evergreen Textiles Inc,Apparel & Textile,Halifax,NS,Marc Tremblay,High,15,10000,2026-04-12
+C107,Sterling Building Supply Ltd,Building Materials,Hamilton,ON,Priya Sharma,Low,30,10000,2022-03-09
+C108,Riverbend Industrial Corp,Machinery,Laval,QC,Jason Lee,High,30,60000,2018-05-15
+C109,Granite Peak Foods Co,Food & Beverage,Edmonton,AB,Hannah Brooks,Low,45,10000,2025-05-04
+C110,Cascade Medical Supplies Ltd,Medical & Pharma,Markham,ON,Daniel Nguyen,Low,15,10000,2025-05-01
+C111,Silverline Beverage Co Corp,Food & Beverage,Kitchener,ON,Omar Haddad,Low,45,10000,2024-09-23
+C112,Heritage Tech Components Ltd,Electronics,Vaughan,ON,Marc Tremblay,Low,30,10000,2025-09-05
+C113,Harvest Furniture Ltd,Furniture & Home,Ottawa,ON,Sofia Alvarez,Medium,45,1020000,2022-07-27
+C114,Vertex Textiles Ltd,Apparel & Textile,Ottawa,ON,Marc Tremblay,Medium,30,70000,2020-05-06
+C115,Trailhead Furniture Ltd,Furniture & Home,Burlington,ON,Hannah Brooks,Medium,45,105000,2025-09-26
+C116,Eastgate Electronics Ltd,Electronics,London,ON,Priya Sharma,High,45,30000,2021-06-02
+C117,Pioneer Machinery Corp,Machinery,Kitchener,ON,Priya Sharma,Low,60,10000,2025-03-23
+C118,Pioneer Machinery Inc,Machinery,Edmonton,AB,Omar Haddad,Low,30,10000,2023-09-09
+C119,Nova Retail Group Co,Retail & Wholesale,Toronto,ON,Emily Carter,Low,60,105000,2025-01-09
+C120,Frontier Building Supply Corp,Building Materials,Burlington,ON,Hannah Brooks,Medium,30,80000,2020-08-22
+C121,Aurora Electronics Inc,Electronics,Burnaby,BC,Sofia Alvarez,Medium,15,45000,2024-08-28
+C122,Apex Wholesale Ltd,Retail & Wholesale,Montreal,QC,Daniel Nguyen,Low,45,225000,2025-11-27
+C123,Lionsgate Home Goods Ltd,Furniture & Home,Vaughan,ON,Emily Carter,Medium,30,10000,2023-09-28
+C124,Clearwater Pharma Distribution Inc,Medical & Pharma,Halifax,NS,Hannah Brooks,Medium,30,15000,2024-07-10
+C125,Sunrise Chemicals Co,Chemicals & Plastics,Calgary,AB,Daniel Nguyen,Medium,60,20000,2025-02-10
+C126,Anchor Foods Ltd,Food & Beverage,Kitchener,ON,Marc Tremblay,High,45,115000,2021-02-20
+C127,Rideau Motors Corp,Automotive,Vaughan,ON,Sofia Alvarez,Low,45,55000,2025-08-10
+C128,Atlas Electronics Co,Electronics,Burnaby,BC,Omar Haddad,Low,30,60000,2019-03-07
+C129,Great Lakes Beverage Co Ltd,Food & Beverage,Brampton,ON,Priya Sharma,Medium,30,10000,2019-03-09
+C130,Clearwater Lumber Inc,Building Materials,Mississauga,ON,Omar Haddad,Low,30,55000,2018-01-03
+C131,Nova Chemicals Ltd,Chemicals & Plastics,Hamilton,ON,Marc Tremblay,High,60,345000,2026-05-10
+C132,Eastgate Auto Parts Corp,Automotive,Ottawa,ON,Marc Tremblay,Low,30,70000,2024-05-12
+C133,Riverbend Home Goods Ltd,Furniture & Home,Quebec City,QC,Sofia Alvarez,Low,30,25000,2023-04-12
+C134,Juniper Medical Supplies Ltd,Medical & Pharma,Oakville,ON,Omar Haddad,Low,15,30000,2025-09-07
+C135,Cedar Ridge Pharma Distribution Co,Medical & Pharma,Toronto,ON,Sofia Alvarez,Medium,45,10000,2025-09-22
+C136,Crescent Industrial Ltd,Machinery,Montreal,QC,Sofia Alvarez,High,15,125000,2022-06-20
+C137,Vertex Home Goods Inc,Furniture & Home,Vaughan,ON,Marc Tremblay,Medium,30,40000,2024-07-25
+C138,Cedar Ridge Building Supply Ltd,Building Materials,Burlington,ON,Marc Tremblay,Medium,45,25000,2023-03-09
+C139,Kingsway Furniture Ltd,Furniture & Home,Laval,QC,Sofia Alvarez,Low,15,185000,2018-04-07
+C140,Maple Machinery Ltd,Machinery,Oakville,ON,Hannah Brooks,Medium,30,10000,2025-04-05
+C141,Kingsway Beverage Co Inc,Food & Beverage,London,ON,Sofia Alvarez,Low,30,45000,2025-01-09
+C142,Redwood Machinery Co,Machinery,Mississauga,ON,Omar Haddad,Medium,30,410000,2022-01-24
+C143,Timberland Tech Components Corp,Electronics,Kitchener,ON,Sofia Alvarez,High,30,10000,2019-04-12
+C144,Maple Wholesale Ltd,Retail & Wholesale,London,ON,Hannah Brooks,Low,60,10000,2024-05-16
+C145,Orion Electronics Corp,Electronics,Quebec City,QC,Emily Carter,Low,30,10000,2021-03-04
+C146,Titan Industrial Co,Machinery,Halifax,NS,Hannah Brooks,Low,30,10000,2020-04-07
+C147,Maple Tech Components Corp,Electronics,Markham,ON,Hannah Brooks,Medium,30,15000,2021-07-29
+C148,Sunrise Furniture Inc,Furniture & Home,Halifax,NS,Marc Tremblay,Low,15,10000,2018-01-09
+C149,Stonegate Medical Supplies Co,Medical & Pharma,Markham,ON,Hannah Brooks,Medium,30,60000,2025-11-08
+C150,Bridgewater Apparel Co,Apparel & Textile,Burnaby,BC,Marc Tremblay,Low,30,10000,2026-02-15
