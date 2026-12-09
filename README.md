@@ -152,6 +152,7 @@ ar-aging-credit-risk-dashboard/
 
 ## Disclosure
 The synthetic dataset was generated with the assistance of AI tools, which also helped with troubleshooting during development. The author built the Power BI model, measures and report pages, and reconciled the report outputs to the reference figures above.
+
 ---
 
-**Author:** Ridoy Roy | **GitHub:** [github.com/ridoy-roy](https://github.com/ridoy-roy) | **LinkedIn:**(https://www.linkedin.com/in/royridoy/)
+**Author:** Ridoy Roy | **GitHub:** [github.com/ridoy-roy](https://github.com/ridoy-roy) | **LinkedIn:** [linkedin.com/in/royridoy](https://www.linkedin.com/in/royridoy/)
