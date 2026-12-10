@@ -1,0 +1,14 @@
+table report_date
+	lineageTag: f3c32f6c-2a5e-4f01-aa30-a0b37adfdcae
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: 273655d4-9c2d-4db5-b030-356fb604f634
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+		formatString: yyyy-MM-dd
+
+	partition report_date = calculated
+		mode: import
+		source = CALENDAR(DATE(2024,1,1), DATE(2026,12,3))

@@ -42,7 +42,7 @@ table fact_payment
 		annotation SummarizationSetBy = Automatic
 
 	column 'Payment Amount'
-		dataType: double
+		dataType: decimal
 		lineageTag: 549c7b2c-3608-466c-8593-7ff6008c0f1a
 		summarizeBy: sum
 		sourceColumn: Payment Amount
@@ -63,9 +63,10 @@ table fact_payment
 		mode: import
 		source =
 				let
-				  Source = Csv.Document(File.Contents("C:\AR-Portfolio\Data\fact_payment.csv"), [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+				  Snapshot = File.Contents("C:\AR-Portfolio\Data\fact_payment.csv"),
+				  Source = Csv.Document(Snapshot, [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
 				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Payment ID", type text}, {"Invoice Number", type text}, {"Payment Date", type date}, {"Payment Method", type text}, {"Payment Amount", type number}, {"Payment Reference", type text}}, "en-US")
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Payment ID", type text}, {"Invoice Number", type text}, {"Payment Date", type date}, {"Payment Method", type text}, {"Payment Amount", Currency.Type}, {"Payment Reference", type text}}, "en-US")
 				in
 				  #"Changed column type"
 

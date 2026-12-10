@@ -42,7 +42,7 @@ table fact_credit_note
 		annotation SummarizationSetBy = Automatic
 
 	column 'Credit Note Amount'
-		dataType: double
+		dataType: decimal
 		lineageTag: e3c80f33-c87f-4735-aceb-54467c8433cd
 		summarizeBy: sum
 		sourceColumn: Credit Note Amount
@@ -55,9 +55,10 @@ table fact_credit_note
 		mode: import
 		source =
 				let
-				  Source = Csv.Document(File.Contents("C:\AR-Portfolio\Data\fact_credit_note.csv"), [Delimiter = ",", Columns = 5, QuoteStyle = QuoteStyle.None]),
+				  Snapshot = File.Contents("C:\AR-Portfolio\Data\fact_credit_note.csv"),
+				  Source = Csv.Document(Snapshot, [Delimiter = ",", Columns = 5, QuoteStyle = QuoteStyle.None]),
 				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Credit Note Number", type text}, {"Invoice Number", type text}, {"Credit Note Date", type date}, {"Reason", type text}, {"Credit Note Amount", type number}}, "en-US")
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Credit Note Number", type text}, {"Invoice Number", type text}, {"Credit Note Date", type date}, {"Reason", type text}, {"Credit Note Amount", Currency.Type}}, "en-US")
 				in
 				  #"Changed column type"
 

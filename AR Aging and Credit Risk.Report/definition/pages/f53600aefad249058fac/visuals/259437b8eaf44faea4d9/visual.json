@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Credit risk heatmap | As of 3 Dec 2026 | Synthetic data'"
+                  "Value": "'04  |  Risk concentration by industry  •  Selectable as-of date  •  Synthetic data'"
                 }
               }
             },
@@ -96,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "23D"
+                  "Value": "24D"
                 }
               }
             },

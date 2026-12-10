@@ -1,20 +1,27 @@
-# Run with Power BI Desktop closed. Updates only the five CSV source paths.
+# Optional: use editable local CSV files instead of the embedded data snapshot.
+# Run with Power BI Desktop closed.
 param([string]$DataFolder = $PSScriptRoot)
 $ErrorActionPreference = 'Stop'
 $folder = (Resolve-Path -LiteralPath $DataFolder).Path
 $tables = Join-Path $PSScriptRoot 'AR Aging and Credit Risk.SemanticModel\definition\tables'
 $names = @('dim_customer','dim_calendar','fact_invoice','fact_credit_note','fact_payment')
-foreach ($name in $names) {
-    if (-not (Test-Path -LiteralPath (Join-Path $folder "$name.csv") -PathType Leaf)) { throw "Missing $name.csv in $folder" }
-}
 $utf8 = New-Object System.Text.UTF8Encoding($false)
+$pending = @{}
 foreach ($name in $names) {
-    $modelFile = Join-Path $tables "$name.tmdl"
-    $old = [System.IO.File]::ReadAllText($modelFile)
-    $csvPath = (Join-Path $folder "$name.csv").Replace('"','""')
-    $pattern = 'File\.Contents\("(?:[^"]|"")*"\)'
-    if ([regex]::Matches($old,$pattern).Count -ne 1) { throw "Unexpected source expression in $modelFile" }
-    $new = [regex]::Replace($old,$pattern,[System.Text.RegularExpressions.MatchEvaluator]{ param($m) 'File.Contents("' + $csvPath + '")' })
-    [System.IO.File]::WriteAllText($modelFile,$new,$utf8)
+    $csv = Join-Path $folder "$name.csv"
+    if (-not (Test-Path -LiteralPath $csv -PathType Leaf)) { throw "Missing $csv" }
+    $file = Join-Path $tables "$name.tmdl"
+    $old = [System.IO.File]::ReadAllText($file)
+    $mPath = $csv.Replace('"','""')
+    $pattern = '(?ms)^([\t ]*)// BEGIN EMBEDDED CSV SNAPSHOT\r?\n.*?^[\t ]*// END EMBEDDED CSV SNAPSHOT'
+    if ([regex]::Matches($old,$pattern).Count -eq 1) {
+        $new = [regex]::Replace($old,$pattern,[System.Text.RegularExpressions.MatchEvaluator]{param($m) $m.Groups[1].Value + 'Snapshot = File.Contents("' + $mPath + '"),'})
+    } else {
+        $pathPattern = 'File\.Contents\("(?:[^"]|"")*"\)'
+        if ([regex]::Matches($old,$pathPattern).Count -ne 1) { throw "Unexpected source in $file" }
+        $new = [regex]::Replace($old,$pathPattern,[System.Text.RegularExpressions.MatchEvaluator]{param($m) 'File.Contents("' + $mPath + '")'})
+    }
+    $pending[$file] = $new
 }
-Write-Host "Updated five CSV paths. Open the PBIP in Power BI Desktop and refresh."
+foreach ($file in $pending.Keys) { [System.IO.File]::WriteAllText($file,$pending[$file],$utf8) }
+Write-Host "Updated five CSV sources. Open PBIP and refresh."

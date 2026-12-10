@@ -25,5 +25,9 @@ ref table fact_payment
 ref table LocalDateTable_ff09ea31-f8af-45af-9e03-9c9dc10d3ee7
 ref table LocalDateTable_e37a5d0e-8c08-4ecd-bb10-66b7077e3bf9
 
+ref table report_date
+ref table aging_band
+ref table ar_movement
+
 ref cultureInfo en-US
 

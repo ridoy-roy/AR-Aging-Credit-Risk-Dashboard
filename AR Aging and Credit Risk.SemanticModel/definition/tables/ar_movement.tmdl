@@ -1,0 +1,23 @@
+table ar_movement
+	lineageTag: 8549ffc1-6c97-476e-afc5-64b470b52eb2
+
+	column 'Movement'
+		dataType: string
+		lineageTag: dc7231b3-bd12-4d2b-b4b8-f02ce42e70f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Movement]
+		sortByColumn: 'Sort'
+
+	column 'Sort'
+		dataType: int64
+		lineageTag: 695ee3d5-3d81-451a-a887-e33f8ddc78d7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sort]
+		formatString: 0
+		isHidden
+
+	partition ar_movement = calculated
+		mode: import
+		source = DATATABLE("Movement", STRING, "Sort", INTEGER, {{"Opening AR",1},{"Invoices",2},{"Credit notes",3},{"Cash collected",4}})

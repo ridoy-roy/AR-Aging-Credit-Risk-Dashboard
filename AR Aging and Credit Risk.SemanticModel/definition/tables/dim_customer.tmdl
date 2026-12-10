@@ -50,6 +50,7 @@ table dim_customer
 		annotation SummarizationSetBy = Automatic
 
 	column 'Risk Rating'
+		sortByColumn: 'Risk Sort'
 		dataType: string
 		lineageTag: c14a333f-10f0-407c-8ccf-dda17994316f
 		summarizeBy: none
@@ -91,15 +92,24 @@ table dim_customer
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	column 'Risk Sort'
+		sourceColumn: Risk Sort
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		lineageTag: a677960f-68e0-4353-89c0-da60d920ea0f
+
 	partition dim_customer = m
 		mode: import
 		source =
 				let
-				  Source = Csv.Document(File.Contents("C:\AR-Portfolio\Data\dim_customer.csv"), [Delimiter = ",", Columns = 10, QuoteStyle = QuoteStyle.None]),
+				  Snapshot = File.Contents("C:\AR-Portfolio\Data\dim_customer.csv"),
+				  Source = Csv.Document(Snapshot, [Delimiter = ",", Columns = 10, QuoteStyle = QuoteStyle.None]),
 				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Customer ID", type text}, {"Customer Name", type text}, {"Industry", type text}, {"City", type text}, {"Province", type text}, {"Sales Rep", type text}, {"Risk Rating", type text}, {"Payment Terms (Days)", Int64.Type}, {"Credit Limit", Int64.Type}, {"Onboarding Date", type date}}, "en-US")
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Customer ID", type text}, {"Customer Name", type text}, {"Industry", type text}, {"City", type text}, {"Province", type text}, {"Sales Rep", type text}, {"Risk Rating", type text}, {"Payment Terms (Days)", Int64.Type}, {"Credit Limit", Int64.Type}, {"Onboarding Date", type date}}, "en-US"),
+				  #"Risk sort" = Table.AddColumn(#"Changed column type", "Risk Sort", each if [Risk Rating] = "High" then 1 else if [Risk Rating] = "Medium" then 2 else if [Risk Rating] = "Low" then 3 else 4, Int64.Type)
 				in
-				  #"Changed column type"
+				  #"Risk sort"
 
 	annotation PBI_ResultType = Table
 

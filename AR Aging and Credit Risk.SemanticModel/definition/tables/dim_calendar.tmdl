@@ -98,7 +98,8 @@ table dim_calendar
 		mode: import
 		source =
 				let
-				  Source = Csv.Document(File.Contents("C:\AR-Portfolio\Data\dim_calendar.csv"), [Delimiter = ",", Columns = 10, QuoteStyle = QuoteStyle.None]),
+				  Snapshot = File.Contents("C:\AR-Portfolio\Data\dim_calendar.csv"),
+				  Source = Csv.Document(Snapshot, [Delimiter = ",", Columns = 10, QuoteStyle = QuoteStyle.None]),
 				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"Month Number", Int64.Type}, {"Month Name", type text}, {"Year-Month", type date}, {"Week of Year", Int64.Type}, {"Day of Week", type text}, {"Is Weekend", type logical}, {"Is Month End", type logical}}, "en-US")
 				in

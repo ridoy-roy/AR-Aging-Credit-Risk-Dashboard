@@ -1,0 +1,15 @@
+# Model and DAX — final edition
+- Source monetary fields use Currency.Type in Power Query and decimal in TMDL. Original CSVs remain unchanged.
+- Existing invoice-to-payment/credit and customer/calendar relationships preserved; disconnected report_date, aging_band and ar_movement are analytical selectors, not fact relationships.
+- Reporting Date: maximum selected date; absent a selection, 3 Dec 2026.
+- Total Billed, Payments as of, Credit Notes $: cumulative transaction values through selected date, respecting customer and invoice context.
+- Net AR: gross + signed credits − cash; blank for invoices not yet issued.
+- Overdue Amount: net AR for due dates before reporting date. Write-Off Candidates: net AR over 365 days past due; review flag, not actual write-off.
+- AR by Aging Bucket: dynamic due-date intervals; source legacy calculated columns hidden, retained for compatibility.
+- Open Invoices: positive balances over $0.005; exact count shown using a text display measure. Invoice Gross, Invoice Payments, Invoice Credits and Open Invoice Net iterate identical positive-balance invoice sets.
+- DSO: AR / trailing 90-day gross invoice value × 90; target 45 days is illustrative. Monthly trends truncate after selected date and cap the last month at that date.
+- Oldest Days Past Due: maximum days overdue on open items. Priority Tier: escalate if overdue ≥ $50,000 and oldest >60 days; call if overdue ≥$25,000 or oldest >90 days; reminder otherwise if overdue. Collections Priority only evaluates on a customer row, not totals. Escalation count/share uses internal tier.
+- Approved credit limit and risk rating are static master data; no historical limit history is fabricated. Risk sort is High, Medium, Low.
+- Average Days Late / On-Time Payment %: settled cash-paid invoices at reporting date; final payment date compared with due date.
+- Period Opening AR: balance immediately before month starts; period invoice, credit and payment flows through reporting date; period closing AR: point-in-time balance; difference rounded to cents; PASS if zero.
+- Source monetary precision and business reference values were independently validated. Native execution and performance require Desktop acceptance.

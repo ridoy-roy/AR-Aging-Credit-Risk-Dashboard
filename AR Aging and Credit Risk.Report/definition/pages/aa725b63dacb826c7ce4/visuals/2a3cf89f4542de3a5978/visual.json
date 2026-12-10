@@ -55,14 +55,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Trends and payment behavior | As of 3 Dec 2026 | Synthetic data'"
+                  "Value": "'02  |  Receivables and payment trends  •  Selectable as-of date  •  Synthetic data'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "23D"
+                  "Value": "24D"
                 }
               }
             },
@@ -114,7 +114,8 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {}
   },
   "howCreated": "InsertVisualButton"
 }
