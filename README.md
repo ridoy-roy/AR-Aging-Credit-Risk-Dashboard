@@ -23,6 +23,12 @@
 9. [Skills demonstrated](#skills-demonstrated)
 10. [Disclosure](#disclosure)
 
+## Executive summary
+
+As of 3 December 2026, the synthetic portfolio has **CAD 4.59M net receivables**, **36.27% overdue**, and **50.18 days DSO**. Eight escalation accounts concentrate 52.10% of overdue exposure. The primary recommendation is to focus collections on those accounts while reviewing credit limits and aged balances.
+
+> **Enhancement branch:** The original dashboard screenshots and PBIX are unchanged. This branch adds an implementation-ready design theme, proposed measures, a model diagram and independent CSV validation. See the [implementation guide](enhancements/implementation.md), [theme](enhancements/finance-theme.json), [validation results](enhancements/validation-results.md) and [reproducible validation script](enhancements/validate_ar.py).
+
 ## Overview
 A standard AR aging report shows what is overdue at a point in time. This project extends that view to answer the questions a credit and collections team needs answered:
 
@@ -68,6 +74,9 @@ Figures are as of 3 December 2026 and are based on synthetic data. Actions are i
 | 7 | Billing errors drive credit notes | Credit notes total about $1.17M (1.9% of billings). Billing errors account for about 55% of that value. | Improve invoice accuracy checks before billing. |
 
 ## Data model
+
+[View the relationship diagram and filter-path notes](enhancements/model.md).
+
 The model is a star schema with single-direction, one-to-many relationships.
 
 | Table | Type | Rows | Description |
@@ -137,7 +146,7 @@ ar-aging-credit-risk-dashboard/
   fact_credit_note.csv
   ar_combined.csv
   AR Aging and Credit Risk.pbix
-  AR Aging and Credit Risk.pdf
+  enhancements/  # theme, implementation guide, validation, model diagram
   screenshots/
 ```
 
