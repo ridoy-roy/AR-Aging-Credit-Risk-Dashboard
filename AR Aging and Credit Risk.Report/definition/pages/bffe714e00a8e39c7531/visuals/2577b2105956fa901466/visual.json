@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2577b2105956fa901466",
+  "position": {
+    "x": 20,
+    "y": 94,
+    "z": 2000,
+    "height": 108,
+    "width": 374,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_invoice"
+                    }
+                  },
+                  "Property": "Overdue Amount"
+                }
+              },
+              "queryRef": "fact_invoice.Overdue Amount",
+              "nativeQueryRef": "Overdue Amount"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "86c42a6fa78cb88360a3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_invoice"
+              }
+            },
+            "Property": "Overdue Amount"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

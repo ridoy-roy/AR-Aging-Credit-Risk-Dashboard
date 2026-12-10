@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AR Aging and Credit Risk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8cb6ecd1-389f-470a-9a9f-e6cc3a1804a8"
+  }
+}

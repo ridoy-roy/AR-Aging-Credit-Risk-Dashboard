@@ -1,0 +1,65 @@
+table fact_credit_note
+	lineageTag: 576d8472-58fd-401b-a204-d1b204285a26
+
+	column 'Credit Note Number'
+		dataType: string
+		lineageTag: 46d1549f-8319-48ea-9e34-9744e2679118
+		summarizeBy: none
+		sourceColumn: Credit Note Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Number'
+		dataType: string
+		lineageTag: 045879ec-0181-4648-8eb5-de2c98b7f220
+		summarizeBy: none
+		sourceColumn: Invoice Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Credit Note Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ff849f23-213b-40d5-9d3e-c72bbb27def6
+		summarizeBy: none
+		sourceColumn: Credit Note Date
+
+		variation Variation
+			isDefault
+			relationship: 6a196483-b48b-4f9b-9695-e51b9b825d47
+			defaultHierarchy: LocalDateTable_cf0eb4a3-3799-4337-944b-691fe8782ba4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Reason
+		dataType: string
+		lineageTag: bdf8084a-31b9-4958-bf4a-3749d76bde0c
+		summarizeBy: none
+		sourceColumn: Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Credit Note Amount'
+		dataType: double
+		lineageTag: e3c80f33-c87f-4735-aceb-54467c8433cd
+		summarizeBy: sum
+		sourceColumn: Credit Note Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_credit_note = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\AR-Portfolio\Data\fact_credit_note.csv"), [Delimiter = ",", Columns = 5, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Credit Note Number", type text}, {"Invoice Number", type text}, {"Credit Note Date", type date}, {"Reason", type text}, {"Credit Note Amount", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

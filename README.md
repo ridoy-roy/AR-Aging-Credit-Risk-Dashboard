@@ -27,7 +27,7 @@
 
 As of 3 December 2026, the synthetic portfolio has **CAD 4.59M net receivables**, **36.27% overdue**, and **50.18 days DSO**. Eight escalation accounts concentrate 52.10% of overdue exposure. The primary recommendation is to focus collections on those accounts while reviewing credit limits and aged balances.
 
-> **Enhancement branch:** The original dashboard screenshots and PBIX are unchanged. This branch adds an implementation-ready design theme, proposed measures, a model diagram and independent CSV validation. See the [implementation guide](enhancements/implementation.md), [theme](enhancements/finance-theme.json), [validation results](enhancements/validation-results.md) and [reproducible validation script](enhancements/validate_ar.py).
+ > **Enhancement branch:** The editable five-page PBIP is now included. Start with [opening and refresh instructions](START_HERE.md). The three screenshots and standalone PBIX remain the original version; fresh screenshots require a Desktop rendering check. The [implementation guide](enhancements/implementation.md), [theme](enhancements/finance-theme.json), [validation results](enhancements/validation-results.md) and [validation script](enhancements/validate_ar.py) document the earlier design and validation work.
 
 ## Overview
 A standard AR aging report shows what is overdue at a point in time. This project extends that view to answer the questions a credit and collections team needs answered:
@@ -40,13 +40,18 @@ A standard AR aging report shows what is overdue at a point in time. This projec
 - What drives credit notes?
 
 ## Dashboard
-The report has three pages. Slicers for risk rating, industry and sales representative filter the pages.
+The enhanced PBIP contains five pages. Risk, industry and sales representative slicers support segmentation. The original three pages are shown in the historical screenshots below.
 
 | Page | Purpose | Contents |
 |---|---|---|
 | **1. Reconciliation** | Control view that ties to a standard AR aging report | KPI cards (Net AR, % overdue, credit notes, customers over limit, DSO, credit note %), aging buckets, customers over credit limit |
 | **2. Trends & Behavior** | Performance over time and payment behavior | AR at month end, DSO by month, average days late by risk rating, payment behavior by customer, credit notes by reason |
 | **3. Collections** | Prioritized action list | Customers ranked by overdue amount with priority tier, age of oldest invoice, open invoice count, write-off candidates |
+
+| **4. Risk heatmap** | Risk concentration | Overdue exposure by industry and risk rating; customer exposure table |
+| **5. Customer detail** | Invoice-level follow-up | Customer drill-through, balances, payments, credits and credit utilization |
+
+**Original screenshots (before enhancement)**
 
 **Page 1: Reconciliation**
 

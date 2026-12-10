@@ -1,0 +1,17 @@
+DEFINE
+    MEASURE fact_invoice[Oldest Days Past Due] = MAX(fact_invoice[Days Past Due])
+
+    MEASURE fact_invoice[Write-Off Candidates] = CALCULATE([Net AR], fact_invoice[Days Past Due] > 365)
+
+    MEASURE fact_invoice[Collections Priority] =
+        SWITCH(TRUE(),
+            [Overdue Amount] >= 50000 && [Oldest Days Past Due] > 60, "1 - Escalate",
+            [Overdue Amount] >= 25000 || [Oldest Days Past Due] > 90, "2 - Call this week",
+            [Overdue Amount] > 0, "3 - Reminder",
+            "OK")
+
+EVALUATE
+ROW(
+    "Write-Off Candidates", [Write-Off Candidates],
+    "Oldest Days Past Due", [Oldest Days Past Due]
+)
