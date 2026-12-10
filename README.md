@@ -1,88 +1,75 @@
 # AR Aging & Credit Risk Dashboard
 
-**A Power BI analysis of accounts receivable, customer payment behavior and credit risk for a freight and customs brokerage.**
+**Power BI portfolio project | Accounts Receivable · Credit Risk · Collections Analytics**
 
-| | |
+A five-page financial analytics dashboard for a synthetic freight and customs brokerage, designed to help finance teams identify overdue exposure, monitor credit limits and prioritize collections.
+
+| Project snapshot | Details |
 |---|---|
-| **Tools** | Power BI Desktop, DAX, Power Query |
-| **Data** | Synthetic: 150 customers, 12,382 invoices, 12,592 payments, 641 credit notes |
-| **Period** | January 2024 to 3 December 2026 (as-of date) |
-| **Model** | Star schema: 2 dimension tables, 3 fact tables |
+| Tools | Power BI Desktop, Power Query (M), DAX |
+| Data | 150 customers, 12,382 invoices, 12,592 payments, 641 credit notes |
+| Reporting date | 3 December 2026 |
+| Currency | CAD |
 
-> **Disclaimer:** All data in this project is synthetic. It was generated for portfolio purposes and contains no information from any real company, employer or customer. Any resemblance to real businesses is coincidental. Tax and customs treatment is simplified and is not tax advice.
-
-## Contents
-1. [Overview](#overview)
-2. [Dashboard](#dashboard)
-3. [Key findings and suggested actions](#key-findings-and-suggested-actions)
-4. [Data model](#data-model)
-5. [Methodology and KPI definitions](#methodology-and-kpi-definitions)
-6. [Data quality and validation](#data-quality-and-validation)
-7. [Assumptions and limitations](#assumptions-and-limitations)
-8. [Repository contents](#repository-contents)
-9. [Skills demonstrated](#skills-demonstrated)
-10. [Disclosure](#disclosure)
+> **Data disclosure:** All customer names, transactions and financial figures are synthetic. Findings and policy thresholds are illustrative; they do not represent real business results.
 
 ## Executive summary
 
-As of 3 December 2026, the synthetic portfolio has **CAD 4.59M net receivables**, **36.27% overdue**, and **50.18 days DSO**. Eight escalation accounts concentrate 52.10% of overdue exposure. The primary recommendation is to focus collections on those accounts while reviewing credit limits and aged balances.
+| Metric | Result |
+|---|---:|
+| Net receivables | $4,586,238.50 |
+| Overdue balance | $1,663,457.10 (36.27%) |
+| Days sales outstanding (DSO) | 50.18 days (5.18 above the illustrative 45-day target) |
+| Customers above approved credit limit | 18 |
+| Write-off review candidates | $272,952.57 |
+| Escalation accounts | 8, representing 52.10% of overdue balance |
 
- > **Enhancement branch:** The editable five-page PBIP is now included. Start with [opening and refresh instructions](START_HERE.md). The three screenshots and standalone PBIX remain the original version; fresh screenshots require a Desktop rendering check. The [implementation guide](enhancements/implementation.md), [theme](enhancements/finance-theme.json), [validation results](enhancements/validation-results.md) and [validation script](enhancements/validate_ar.py) document the earlier design and validation work.
+**Recommended actions:** Prioritize the eight escalation accounts, assess severely aged balances for potential write-off review, and monitor credit exposure and DSO against illustrative targets.
 
-## Overview
-A standard AR aging report shows what is overdue at a point in time. This project extends that view to answer the questions a credit and collections team needs answered:
+## Dashboard walkthrough
 
-- How much is outstanding, and how much of it is overdue?
-- Which customers exceed their approved credit limit?
-- Is collection performance, measured by AR and DSO, improving or deteriorating?
-- Do customers pay in line with their assigned risk rating?
-- Which accounts should collections prioritize?
-- What drives credit notes?
+The five screenshots below are from the populated portfolio edition in Power BI Desktop.
 
-## Dashboard
-The enhanced PBIP contains five pages. Risk, industry and sales representative slicers support segmentation. The original three pages are shown in the historical screenshots below.
+### 01 — AR overview and credit exposure
+Monitor portfolio KPIs, aging balances and customers above their approved credit limit.
 
-| Page | Purpose | Contents |
-|---|---|---|
-| **1. Reconciliation** | Control view that ties to a standard AR aging report | KPI cards (Net AR, % overdue, credit notes, customers over limit, DSO, credit note %), aging buckets, customers over credit limit |
-| **2. Trends & Behavior** | Performance over time and payment behavior | AR at month end, DSO by month, average days late by risk rating, payment behavior by customer, credit notes by reason |
-| **3. Collections** | Prioritized action list | Customers ranked by overdue amount with priority tier, age of oldest invoice, open invoice count, write-off candidates |
+![AR overview and credit exposure](screenshots/page1-reconciliation.png)
 
-| **4. Risk heatmap** | Risk concentration | Overdue exposure by industry and risk rating; customer exposure table |
-| **5. Customer detail** | Invoice-level follow-up | Customer drill-through, balances, payments, credits and credit utilization |
+### 02 — Receivables and payment trends
+Track month-end AR, DSO versus the illustrative 45-day target and customer payment patterns.
 
-**Original screenshots (before enhancement)**
+![Receivables and payment trends](screenshots/page2-trends-behavior.png)
 
-**Page 1: Reconciliation**
+### 03 — Collections action queue
+Prioritize accounts by escalation tier, overdue balance and age of the oldest unpaid item.
 
-![Page 1: Reconciliation](screenshots/page1-reconciliation.png)
+![Collections action queue](screenshots/page3-collections.png)
 
-**Page 2: Trends & Behavior**
+### 04 — Risk concentration by industry
+Identify overdue exposure by industry and risk rating, with customer-level credit utilization.
 
-![Page 2: Trends and Behavior](screenshots/page2-trends-behavior.png)
+![Risk concentration heatmap](screenshots/page4-risk-heatmap.png)
 
-**Page 3: Collections**
+### 05 — Customer and invoice detail
+Investigate individual invoices, payments, credits and outstanding balances.
 
-![Page 3: Collections](screenshots/page3-collections.png)
+![Customer and invoice detail](screenshots/page5-customer-detail.png)
 
 ## Key findings and suggested actions
-Figures are as of 3 December 2026 and are based on synthetic data. Actions are illustrative.
 
-| # | Finding | Evidence | Suggested action |
-|---|---|---|---|
-| 1 | Overdue balances are concentrated | Net AR is $4.59M, of which $1.66M (36%) is overdue. Eight customers in the Escalate tier hold about 52% of the overdue amount. | Prioritize the Escalate tier for senior-level follow-up. |
-| 2 | Risk ratings predict behavior on average | High-risk customers pay about 23 days late and are on time 9% of the time. Low-risk customers pay about 1 day late and are on time 63% of the time. DSO is about 85 days (High), 49 (Medium) and 31 (Low). | Keep rating-based credit terms and apply tighter terms to High-risk accounts. |
-| 3 | Some customers are mis-rated | Redwood Machinery Co (rated Medium) pays 17.7 days late on average, is on time 8% of the time, and has about $217K open. Pinecrest Home Goods Co and Rideau Pharma Distribution Inc (rated Low) also pay late. | Review ratings for accounts whose behavior differs from their rating. |
-| 4 | Credit limits need review | 18 customers exceed their limit, owing $592K against $490K of approved limits. Fifteen are rated Medium or Low. | Review limits and exposure controls across all risk tiers, not only High risk. |
-| 5 | Aged balances may be uncollectible | $273K across 107 invoices is more than 365 days past due. This is 6% of AR and half of the 90+ bucket. | Assess for write-off or an allowance for doubtful accounts. |
-| 6 | DSO has drifted upward | DSO rose from about 35 days (end of 2024) to a peak near 59 (September 2026), then eased to about 50. AR grew from about $1.3M (early 2024) to about $4.6M. | Monitor DSO monthly against a target and investigate the September 2026 peak. |
-| 7 | Billing errors drive credit notes | Credit notes total about $1.17M (1.9% of billings). Billing errors account for about 55% of that value. | Improve invoice accuracy checks before billing. |
+| Finding | Suggested action |
+|---|---|
+| Eight customers concentrate 52.10% of overdue exposure. | Prioritize senior-level collections follow-up. |
+| 18 accounts exceed approved credit limits. | Review credit policies and exceptions. |
+| DSO exceeds the illustrative 45-day target. | Track monthly DSO and investigate payment delays. |
+| Furniture & Home has approximately $559.2K overdue. | Evaluate sector-level concentration and payment performance. |
+| $273K is flagged for write-off review. | Assess recoverability before making an accounting decision. |
 
 ## Data model
 
 [View the relationship diagram and filter-path notes](enhancements/model.md).
 
-The model is a star schema with single-direction, one-to-many relationships.
+The model uses single-direction, one-to-many relationships, with invoice-level payment and credit note facts.
 
 | Table | Type | Rows | Description |
 |---|---|---|---|
@@ -129,7 +116,7 @@ RETURN
 ## Data quality and validation
 Before analysis, the dataset was checked for unique identifiers, valid foreign keys, due dates on or after invoice dates, payments dated after the invoice and on or before the as-of date, no negative open balances, and reconciliation between the flat file and the star schema.
 
-Report outputs were reconciled to independently calculated reference figures: Net AR $4,586,238.50, overdue amount $1,663,457, and 18 customers over their credit limit.
+Report outputs were reconciled to independently calculated reference figures: Net AR $4,586,238.50, overdue amount $1,663,457.10, and 18 customers over their credit limit. The five populated portfolio-edition pages were visually reviewed in Power BI Desktop; interactive filter and drill-through testing is not yet independently verified.
 
 ## Assumptions and limitations
 - Data is synthetic. Findings demonstrate the analytical method and are not real business results.
@@ -139,34 +126,28 @@ Report outputs were reconciled to independently calculated reference figures: Ne
 - The as-of date (3 December 2026) is fixed in the DAX logic so that results are stable.
 - Collections tier thresholds are illustrative and would be set by policy in practice.
 
-## Repository contents
-```
-ar-aging-credit-risk-dashboard/
-  README.md
-  data_dictionary.md
-  dim_customer.csv
-  dim_calendar.csv
-  fact_invoice.csv
-  fact_payment.csv
-  fact_credit_note.csv
-  ar_combined.csv
-  AR Aging and Credit Risk.pbix
-  enhancements/  # theme, implementation guide, validation, model diagram
-  screenshots/
-```
+## Reproduce the report
 
-**To open the report:** download the repository, open the `.pbix` file in Power BI Desktop, and, if prompted, point the data sources to the CSV files in the same folder. See `data_dictionary.md` for column definitions.
+1. Download the enhancement branch and extract the entire repository.
+2. Keep the CSV files, PBIP, Report and SemanticModel folders together.
+3. Follow [START_HERE.md](START_HERE.md) to set the five CSV paths using the optional setup script or Power Query.
+4. Open the editable `AR Aging and Credit Risk.pbip` in Power BI Desktop and refresh.
+
+**Version note:** The screenshots demonstrate the latest portfolio edition. The repository PBIP contains the earlier five-page enhancement source and uses local CSV paths; the standalone PBIX is the original version. The self-contained portfolio edition with embedded synthetic source tables is not included in this publication.
+
+- [Data dictionary](data_dictionary.md)
+- [Relationship diagram](enhancements/model.md)
+- [Independent validation results](enhancements/validation-results.md)
+- [Reproducible validation script](enhancements/validate_ar.py)
 
 ## Skills demonstrated
-- Data modeling: star schema, relationships, date table
-- DAX: calculated columns, time-based measures, `REMOVEFILTERS`, iterators
-- Power Query: data typing and preparation
-- Finance analytics: AR aging, DSO, credit limit monitoring, collections prioritization, credit note analysis
-- Reporting: dashboard design, slicers, interaction control, documentation
+
+Financial analysis · Accounts receivable · Credit risk · Power BI visualization · DAX · Power Query · Data modeling · Data reconciliation · Documentation
 
 ## Disclosure
-The synthetic dataset was generated with the assistance of AI tools, which also helped with troubleshooting during development. The author built the Power BI model, measures and report pages, and reconciled the report outputs to the reference figures above.
+
+AI-assisted development was used for the synthetic dataset, troubleshooting, layout enhancements and documentation. All analytical outputs are from the synthetic project data.
 
 ---
 
-**Author:** Ridoy Roy | **GitHub:** [github.com/ridoy-roy](https://github.com/ridoy-roy) | **LinkedIn:** [linkedin.com/in/royridoy](https://www.linkedin.com/in/royridoy/)
+**Author:** Ridoy Roy · [GitHub](https://github.com/ridoy-roy) · [LinkedIn](https://www.linkedin.com/in/royridoy/)
