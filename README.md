@@ -44,15 +44,15 @@ The report has three pages. Slicers for risk rating, industry and sales represen
 
 **Page 1: Reconciliation**
 
-![Page 1: Reconciliation](screenshots/page1-reconciliation)
+![Page 1: Reconciliation](screenshots/page1-reconciliation.png)
 
 **Page 2: Trends & Behavior**
 
-![Page 2: Trends and Behavior](screenshots/page2-trends-behavior)
+![Page 2: Trends and Behavior](screenshots/page2-trends-behavior.png)
 
 **Page 3: Collections**
 
-![Page 3: Collections](screenshots/page3-collections)
+![Page 3: Collections](screenshots/page3-collections.png)
 
 ## Key findings and suggested actions
 Figures are as of 3 December 2026 and are based on synthetic data. Actions are illustrative.
