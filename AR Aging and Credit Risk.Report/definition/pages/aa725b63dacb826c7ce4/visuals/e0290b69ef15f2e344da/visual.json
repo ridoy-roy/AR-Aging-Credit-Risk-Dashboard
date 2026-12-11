@@ -42,11 +42,25 @@
                       "Entity": "fact_invoice"
                     }
                   },
-                  "Property": "AR at Month End"
+                  "Property": "Total AR Trend"
                 }
               },
-              "queryRef": "fact_invoice.AR at Month End",
-              "nativeQueryRef": "AR at Month End"
+              "queryRef": "fact_invoice.Total AR Trend",
+              "nativeQueryRef": "Total AR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_invoice"
+                    }
+                  },
+                  "Property": "90+ AR Trend"
+                }
+              },
+              "queryRef": "fact_invoice.90+ AR Trend",
+              "nativeQueryRef": "90+ days AR"
             }
           ]
         }
@@ -85,7 +99,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Accounts receivable at month end'"
+                  "Value": "'Total AR and severe aging'"
                 }
               }
             },

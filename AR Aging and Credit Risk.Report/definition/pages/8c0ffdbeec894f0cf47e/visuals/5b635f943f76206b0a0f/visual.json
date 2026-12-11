@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'01  |  AR overview and credit exposure  •  Selectable as-of date  •  Synthetic data'"
+                  "Value": "'01  |  AR overview and credit exposure  \u2022  As-of date selectable  \u2022  Synthetic data'"
                 }
               }
             },

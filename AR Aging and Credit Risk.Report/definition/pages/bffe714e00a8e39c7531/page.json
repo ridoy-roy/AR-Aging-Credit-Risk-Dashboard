@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "bffe714e00a8e39c7531",
-  "displayName": "Collections priority list",
+  "displayName": "03 Collections queue",
   "displayOption": "FitToPage",
   "height": 900,
   "width": 1600,

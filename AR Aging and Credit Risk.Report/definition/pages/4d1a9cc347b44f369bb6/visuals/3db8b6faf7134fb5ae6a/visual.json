@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'05  |  Customer and invoice detail  •  Selectable as-of date  •  Synthetic data'"
+                  "Value": "'05  |  Customer and invoice detail  \u2022  As-of date selectable  \u2022  Synthetic data'"
                 }
               }
             },

@@ -213,7 +213,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'As-of date (latest selected)'"
+                  "Value": "'As-of date (All = latest)'"
                 }
               }
             },

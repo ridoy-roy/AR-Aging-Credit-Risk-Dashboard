@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "8c0ffdbeec894f0cf47e",
-  "displayName": "Reconciliation",
+  "displayName": "01 AR overview",
   "displayOption": "FitToPage",
   "height": 900,
   "width": 1600,

@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'04  |  Risk concentration by industry  •  Selectable as-of date  •  Synthetic data'"
+                  "Value": "'04  |  Risk concentration by industry  \u2022  As-of date selectable  \u2022  Synthetic data'"
                 }
               }
             },

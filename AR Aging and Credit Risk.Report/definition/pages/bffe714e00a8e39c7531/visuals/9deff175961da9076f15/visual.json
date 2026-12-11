@@ -23,11 +23,11 @@
                       "Entity": "fact_invoice"
                     }
                   },
-                  "Property": "Write-Off Candidates"
+                  "Property": "Write-off Review"
                 }
               },
-              "queryRef": "fact_invoice.Write-Off Candidates",
-              "nativeQueryRef": "Write-Off Candidates"
+              "queryRef": "fact_invoice.Write-off Review",
+              "nativeQueryRef": "Write-off Review"
             }
           ]
         }
@@ -178,8 +178,7 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {}
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
@@ -192,7 +191,7 @@
                 "Entity": "fact_invoice"
               }
             },
-            "Property": "Write-Off Candidates"
+            "Property": "Write-off Review"
           }
         },
         "type": "Advanced"

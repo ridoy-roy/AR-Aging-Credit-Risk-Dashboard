@@ -4,9 +4,9 @@
   "position": {
     "x": 1330,
     "y": 192,
-    "width": 250,
-    "height": 124,
     "z": 8500,
+    "height": 124,
+    "width": 250,
     "tabOrder": 8500
   },
   "visual": {
@@ -191,7 +191,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {}
+    "drillFilterOtherVisuals": true
   }
 }

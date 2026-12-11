@@ -43,6 +43,12 @@ def snapshot(d,subset=None):
  assert totals['gross']+totals['credits']-totals['cash']==totals['net']
  assert totals['open_gross']+totals['open_credits']-totals['open_cash']==totals['open_net']==totals['net']
  assert sum(buckets.values(),zero)==totals['net']
+ totals['severe_aging']=buckets['90+']
+ totals['severe_share']=totals['severe_aging']/totals['overdue'] if totals['overdue'] else None
+ totals['top5_overdue']=sum(sorted((v[1] for v in accounts.values()),reverse=True)[:5],zero)
+ totals['top5_share']=totals['top5_overdue']/totals['overdue'] if totals['overdue'] else None
+ assert zero<=totals['severe_aging']<=totals['overdue']
+ assert zero<=totals['top5_overdue']<=totals['overdue']
  totals['overlimit']=sum(v[0]>D(cust[k]['Credit Limit']) for k,v in accounts.items())
  es=[v for v in accounts.values() if v[1]>=50000 and v[2]>60]
  totals['escalation_count']=len(es);totals['escalation_amount']=sum((v[1] for v in es),zero)
@@ -52,7 +58,7 @@ def reconcile(d,subset=None):
  t=snapshot(d,subset);start=d.replace(day=1);o=snapshot(start-timedelta(days=1),subset)
  gross=t['gross']-o['gross'];cash=t['cash']-o['cash'];credits=t['credits']-o['credits'];diff=o['net']+gross+credits-cash-t['net']
  assert diff==0
- return t,dict(opening=o['net'],gross=gross,credits=credits,cash=cash,closing=t['net'],difference=diff)
+ return t,dict(cash_recovery_proxy=cash/(o['net']+gross+credits) if o['net']+gross+credits else None,opening=o['net'],gross=gross,credits=credits,cash=cash,closing=t['net'],difference=diff)
 dates=[first,date(2024,6,30),date(2024,12,31),date(2025,6,30),date(2025,12,31),date(2026,6,30),date(2026,11,30),last]
 result=[]
 for dt in dates:

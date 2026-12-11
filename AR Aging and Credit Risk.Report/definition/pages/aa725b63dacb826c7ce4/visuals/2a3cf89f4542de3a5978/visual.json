@@ -55,7 +55,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'02  |  Receivables and payment trends  •  Selectable as-of date  •  Synthetic data'"
+                  "Value": "'02  |  Receivables and payment trends  \u2022  As-of date selectable  \u2022  Synthetic data'"
                 }
               }
             },
@@ -114,8 +114,7 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {}
+    "drillFilterOtherVisuals": true
   },
   "howCreated": "InsertVisualButton"
 }

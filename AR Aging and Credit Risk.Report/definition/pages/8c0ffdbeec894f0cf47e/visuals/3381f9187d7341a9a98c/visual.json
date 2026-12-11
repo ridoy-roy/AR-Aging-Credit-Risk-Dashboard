@@ -23,11 +23,11 @@
                       "Entity": "fact_invoice"
                     }
                   },
-                  "Property": "Credit Notes %"
+                  "Property": "90+ Overdue %"
                 }
               },
-              "queryRef": "fact_invoice.Credit Notes % of Billings",
-              "nativeQueryRef": "Credit Notes %"
+              "queryRef": "fact_invoice.90+ Overdue %",
+              "nativeQueryRef": "90+ / overdue"
             }
           ]
         }
@@ -191,7 +191,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {}
+    "drillFilterOtherVisuals": true
   }
 }

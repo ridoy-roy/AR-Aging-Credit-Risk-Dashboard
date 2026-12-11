@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'06 | Financial reconciliation • Month-to-date as of selected date • Synthetic data'"
+                  "Value": "'06 | Financial reconciliation \u2022 Month-to-date as of selected date \u2022 Synthetic data'"
                 }
               }
             },

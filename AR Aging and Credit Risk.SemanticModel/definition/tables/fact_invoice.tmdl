@@ -46,7 +46,7 @@ table fact_invoice
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: f27ea462-7cba-4bb7-a6ef-1e5899fe8fc9
 
-	measure 'AR at Month End' = VAR d = MIN(MAX(dim_calendar[Date]), [Reporting Date]) RETURN IF(MIN(dim_calendar[Date]) > [Reporting Date], BLANK(), CALCULATE(SUM(fact_invoice[Invoice Amount]), REMOVEFILTERS(dim_calendar), fact_invoice[Invoice Date] <= d) + CALCULATE(SUM(fact_credit_note[Credit Note Amount]), REMOVEFILTERS(dim_calendar), fact_invoice[Invoice Date] <= d, fact_credit_note[Credit Note Date] <= d) - CALCULATE(SUM(fact_payment[Payment Amount]), REMOVEFILTERS(dim_calendar), fact_invoice[Invoice Date] <= d, fact_payment[Payment Date] <= d))
+	measure 'Total AR Trend' = VAR d = MIN(MAX(dim_calendar[Date]), [Reporting Date]) RETURN IF(MIN(dim_calendar[Date]) > [Reporting Date], BLANK(), CALCULATE(SUM(fact_invoice[Invoice Amount]), REMOVEFILTERS(dim_calendar), fact_invoice[Invoice Date] <= d) + CALCULATE(SUM(fact_credit_note[Credit Note Amount]), REMOVEFILTERS(dim_calendar), fact_invoice[Invoice Date] <= d, fact_credit_note[Credit Note Date] <= d) - CALCULATE(SUM(fact_payment[Payment Amount]), REMOVEFILTERS(dim_calendar), fact_invoice[Invoice Date] <= d, fact_payment[Payment Date] <= d))
 		formatString: #,0.00
 		lineageTag: 047f54bb-2310-4dda-b362-61f1fb9f1755
 
@@ -54,7 +54,7 @@ table fact_invoice
 		formatString: #,0.00
 		lineageTag: ad01c2b6-ff35-4307-a976-996d0b8b3c09
 
-	measure 'DSO Trend' = DIVIDE([AR at Month End], [Billed Last 90 Days at Month End]) * 90
+	measure 'DSO Trend' = DIVIDE([Total AR Trend], [Billed Last 90 Days at Month End]) * 90
 		lineageTag: fc9ad50a-b102-42da-b43f-aa19323fd23e
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -71,7 +71,7 @@ table fact_invoice
 		formatString: 0
 		lineageTag: 7b382a1c-2868-472c-8e88-0c67deda5b58
 
-	measure 'Write-Off Candidates' = VAR d = [Reporting Date] RETURN CALCULATE([Net AR], KEEPFILTERS(fact_invoice[Due Date] < d-365))
+	measure 'Write-off Review' = VAR d = [Reporting Date] RETURN CALCULATE([Net AR], KEEPFILTERS(fact_invoice[Due Date] < d-365))
 		formatString: #,0.00
 		lineageTag: 25ff4e82-6a4a-4b37-953f-6225cfcecc40
 
@@ -196,8 +196,32 @@ table fact_invoice
 		formatString: #,0.00
 		lineageTag: e17c7fa9-5ffb-4618-9f39-0e51b551508d
 
-	measure 'Open Invoice Count Display' = FORMAT([Open Invoices], "#,0")
+	measure 'Open Invoice Count' = FORMAT([Open Invoices], "#,0")
 		lineageTag: 8e0327c7-94cd-4f9b-9051-2f049d920c30
+
+	measure '90+ Days AR' = VAR d = [Reporting Date] RETURN CALCULATE([Net AR], KEEPFILTERS(fact_invoice[Due Date] < d-90))
+		formatString: #,0.00
+		lineageTag: 2372d6f1-76d1-4fde-a5f0-2857bdb61afd
+
+	measure '90+ Overdue %' = DIVIDE([90+ Days AR], [Overdue Amount])
+		formatString: 0.0%
+		lineageTag: 7bde16e8-be79-487c-aa1d-ab9a2ccea88d
+
+	measure 'Top 5 Overdue %' = VAR ranked = TOPN(5, ADDCOLUMNS(VALUES(dim_customer[Customer ID]), "@Overdue", [Overdue Amount]), [@Overdue], DESC, dim_customer[Customer ID], ASC) RETURN DIVIDE(SUMX(ranked, [@Overdue]), [Overdue Amount])
+		formatString: 0.0%
+		lineageTag: a6b683c5-3ec7-4a04-ba6f-0e8a4b6c5a5f
+
+	measure '90+ AR Trend' = VAR d = MIN(MAX(dim_calendar[Date]), [Reporting Date]) RETURN IF(MIN(dim_calendar[Date]) > [Reporting Date], BLANK(), CALCULATE([90+ Days AR], REMOVEFILTERS(dim_calendar), REMOVEFILTERS(report_date), TREATAS({d}, report_date[Date])))
+		formatString: #,0.00
+		lineageTag: effd0cb9-9471-473d-99c1-5b786750b480
+
+	measure 'MTD Cash Recovery Proxy' = DIVIDE([Period Cash Collected], [Period Opening AR]+[Period Invoice Gross]+[Period Credit Notes])
+		formatString: 0.0%
+		lineageTag: bde79eef-21d7-450b-9eb1-639da19b4c60
+
+	measure 'Open AR Change MTD' = [Period Closing AR]-[Period Opening AR]
+		formatString: #,0.00
+		lineageTag: b38252ab-95d0-44dc-9f6b-a8ca5283595e
 
 	column 'Invoice Number'
 		dataType: string

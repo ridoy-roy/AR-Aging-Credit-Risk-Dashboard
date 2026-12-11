@@ -23,11 +23,11 @@
                       "Entity": "fact_invoice"
                     }
                   },
-                  "Property": "Credit Notes $"
+                  "Property": "90+ Days AR"
                 }
               },
-              "queryRef": "fact_invoice.Total Credit Notes",
-              "nativeQueryRef": "Credit Notes $"
+              "queryRef": "fact_invoice.90+ Days AR",
+              "nativeQueryRef": "90+ days AR"
             }
           ]
         }
@@ -191,7 +191,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {}
+    "drillFilterOtherVisuals": true
   }
 }

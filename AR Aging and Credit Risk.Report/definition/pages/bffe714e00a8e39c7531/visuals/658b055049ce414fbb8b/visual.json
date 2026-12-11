@@ -114,8 +114,7 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {}
+    "drillFilterOtherVisuals": true
   },
   "howCreated": "InsertVisualButton"
 }

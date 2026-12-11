@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'HEATMAP: Green below $75k | Amber $75k–$150k | Red $150k+ | Illustrative thresholds'"
+                  "Value": "'HEATMAP: Green below $75k | Amber $75k\u2013$150k | Red $150k+ | Illustrative thresholds'"
                 }
               }
             },

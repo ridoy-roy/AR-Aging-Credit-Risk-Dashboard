@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'CONTROL: Opening AR + invoiced + credit notes − cash received = closing AR; difference should equal zero.'"
+                  "Value": "'CONTROL: Opening AR + invoiced + credit notes \u2212 cash received = closing AR; difference should equal zero.'"
                 }
               }
             },

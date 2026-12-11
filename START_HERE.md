@@ -10,7 +10,7 @@
 ## GitHub source (alternative)
 The GitHub version contains the same report definitions and business logic, but the five import partitions read the existing CSV files instead of embedding their contents. Close Desktop and configure local paths using `Set-DataFolder.ps1` or Power Query. Run the script from the extracted folder with `.\Set-DataFolder.ps1` if permitted on your computer. Open the PBIP and refresh.
 
-The original standalone PBIX is historical. Existing screenshots are from the previous populated portfolio edition; fresh screenshots (including page 6) and the final PDF must be exported from Desktop after acceptance.
+The original standalone PBIX is historical. Previous screenshots are excluded from this ZIP; fresh screenshots (including page 6) and the final PDF must be exported from Desktop after acceptance.
 
 ## Important
 The final project's data, calculations, field references and page geometry were independently/static checked, not evaluated by the native Power BI engine. The new visual and interaction behavior requires the Desktop acceptance test. No production credit decisions are implied: data and thresholds are synthetic.

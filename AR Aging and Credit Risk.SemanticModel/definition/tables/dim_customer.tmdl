@@ -50,11 +50,11 @@ table dim_customer
 		annotation SummarizationSetBy = Automatic
 
 	column 'Risk Rating'
-		sortByColumn: 'Risk Sort'
 		dataType: string
 		lineageTag: c14a333f-10f0-407c-8ccf-dda17994316f
 		summarizeBy: none
 		sourceColumn: Risk Rating
+		sortByColumn: 'Risk Sort'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -93,11 +93,11 @@ table dim_customer
 		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Risk Sort'
-		sourceColumn: Risk Sort
 		dataType: int64
 		isHidden
-		summarizeBy: none
 		lineageTag: a677960f-68e0-4353-89c0-da60d920ea0f
+		summarizeBy: none
+		sourceColumn: Risk Sort
 
 	partition dim_customer = m
 		mode: import

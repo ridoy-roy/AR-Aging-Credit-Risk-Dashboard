@@ -4,7 +4,7 @@
 - Reporting Date: maximum selected date; absent a selection, 3 Dec 2026.
 - Total Billed, Payments as of, Credit Notes $: cumulative transaction values through selected date, respecting customer and invoice context.
 - Net AR: gross + signed credits − cash; blank for invoices not yet issued.
-- Overdue Amount: net AR for due dates before reporting date. Write-Off Candidates: net AR over 365 days past due; review flag, not actual write-off.
+- Overdue Amount: net AR for due dates before reporting date. Write-off Review: net AR over 365 days past due; review flag, not actual write-off.
 - AR by Aging Bucket: dynamic due-date intervals; source legacy calculated columns hidden, retained for compatibility.
 - Open Invoices: positive balances over $0.005; exact count shown using a text display measure. Invoice Gross, Invoice Payments, Invoice Credits and Open Invoice Net iterate identical positive-balance invoice sets.
 - DSO: AR / trailing 90-day gross invoice value × 90; target 45 days is illustrative. Monthly trends truncate after selected date and cap the last month at that date.

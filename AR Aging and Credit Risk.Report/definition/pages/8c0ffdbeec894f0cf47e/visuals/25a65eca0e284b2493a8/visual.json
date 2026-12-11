@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'GUIDANCE: Select reporting date and customer segment; all metrics recalculate to that date.'"
+                  "Value": "'AS OF: All dates = 3 Dec 2026 (latest); select a date or segment to recalculate.'"
                 }
               }
             },

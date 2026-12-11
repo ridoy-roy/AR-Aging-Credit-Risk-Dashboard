@@ -1,38 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "4d1a9cc347b44f369bb6",
-  "displayName": "Customer detail",
+  "displayName": "05 Invoice detail",
   "displayOption": "FitToPage",
   "height": 900,
   "width": 1600,
-  "objects": {
-    "background": [
-      {
-        "properties": {
-          "color": {
-            "solid": {
-              "color": {
-                "expr": {
-                  "Literal": {
-                    "Value": "'#F1F5F9'"
-                  }
-                }
-              }
-            }
-          },
-          "transparency": {
-            "expr": {
-              "Literal": {
-                "Value": "0D"
-              }
-            }
-          }
-        }
-      }
-    ]
-  },
-  "type": "Drillthrough",
-  "visibility": "AlwaysVisible",
   "filterConfig": {
     "filters": [
       {
@@ -70,7 +42,33 @@
           }
         }
       }
-    ],
-    "acceptsFilterContext": "Default"
-  }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F1F5F9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "type": "Drillthrough"
 }

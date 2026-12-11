@@ -23,10 +23,10 @@
                       "Entity": "fact_invoice"
                     }
                   },
-                  "Property": "Open Invoice Count Display"
+                  "Property": "Open Invoice Count"
                 }
               },
-              "queryRef": "fact_invoice.Open Invoice Count Display",
+              "queryRef": "fact_invoice.Open Invoice Count",
               "nativeQueryRef": "Open Invoices"
             }
           ]
@@ -191,7 +191,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {}
+    "drillFilterOtherVisuals": true
   }
 }

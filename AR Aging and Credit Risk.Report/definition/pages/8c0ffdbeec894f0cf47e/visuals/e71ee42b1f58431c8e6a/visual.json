@@ -23,11 +23,11 @@
                       "Entity": "fact_invoice"
                     }
                   },
-                  "Property": "DSO Variance Days"
+                  "Property": "Top 5 Overdue %"
                 }
               },
-              "queryRef": "fact_invoice.DSO Variance Days",
-              "nativeQueryRef": "DSO vs target (days)"
+              "queryRef": "fact_invoice.Top 5 Overdue %",
+              "nativeQueryRef": "Top 5 overdue %"
             }
           ]
         }
@@ -191,7 +191,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {}
+    "drillFilterOtherVisuals": true
   }
 }

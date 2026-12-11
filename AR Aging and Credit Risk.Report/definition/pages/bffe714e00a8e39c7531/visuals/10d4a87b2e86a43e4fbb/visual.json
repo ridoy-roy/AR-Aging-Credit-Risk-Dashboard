@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'03  |  Collections action queue  •  Selectable as-of date  •  Synthetic data'"
+                  "Value": "'03  |  Collections action queue  \u2022  As-of date selectable  \u2022  Synthetic data'"
                 }
               }
             },
@@ -114,8 +114,7 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {}
+    "drillFilterOtherVisuals": true
   },
   "howCreated": "InsertVisualButton"
 }

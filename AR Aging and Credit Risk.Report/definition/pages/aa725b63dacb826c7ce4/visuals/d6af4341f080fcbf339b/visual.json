@@ -27,7 +27,7 @@
                 }
               },
               "queryRef": "dim_customer.Customer Name",
-              "nativeQueryRef": "Customer Name"
+              "nativeQueryRef": "Customer"
             },
             {
               "field": {
@@ -41,7 +41,7 @@
                 }
               },
               "queryRef": "dim_customer.Risk Rating",
-              "nativeQueryRef": "Risk Rating"
+              "nativeQueryRef": "Risk"
             },
             {
               "field": {
@@ -69,7 +69,7 @@
                 }
               },
               "queryRef": "fact_invoice.On-Time Payment %",
-              "nativeQueryRef": "On-time %"
+              "nativeQueryRef": "On time"
             },
             {
               "field": {
@@ -120,7 +120,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "12D"
                 }
               }
             },
