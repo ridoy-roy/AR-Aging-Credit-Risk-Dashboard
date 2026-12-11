@@ -1,91 +1,124 @@
-# AR Aging & Credit Risk Dashboard — Final portfolio edition
+# AR Aging & Credit Risk Dashboard
 
-A six-page Power BI portfolio project for accounts receivable, credit risk, collections and financial reconciliation. All data is synthetic; amounts are CAD.
+**Power BI portfolio project | Accounts receivable • Credit risk • Collections • Financial controls**
 
-## Open the project
-See [START_HERE.md](START_HERE.md). The downloadable edition embeds the original five CSV sources for straightforward refresh. The GitHub source uses the existing CSVs through configurable local paths. Open the PBIP in Power BI Desktop after extracting the whole project.
+An interactive six-page report that helps finance teams monitor outstanding receivables, identify concentrated credit exposure, prioritize collections and reconcile balances back to transaction activity.
 
-## Financial reference — 3 December 2026
+**Reporting snapshot:** 3 December 2026 · CAD · Synthetic data
 
-| KPI | Reference |
-|---|---:|
-| Net AR | $4,586,238.50 |
-| Overdue | $1,663,457.10 (36.27%) |
-| DSO | 50.18 days |
+![Executive dashboard showing receivables, aging distribution and customers above credit limit](screenshots/benchmark-verified/01-ar-overview.png)
+
+*Dashboard preview: author-supplied Benchmark Edition screenshot. The final source includes minor subsequent label refinements.*
+
+[Explore all six pages](#dashboard-gallery) · [Financial validation](#financial-validation) · [Open the project](#run-locally)
+
+## Key findings
+
+| Metric | Result |
+|:--|--:|
+| Net accounts receivable | **$4,586,238.50** |
+| Overdue receivables | **$1,663,457.10 (36.27%)** |
+| Severe aging (90+ days) | $544,334.47 |
+| Days sales outstanding | 50.18 days |
+| Customers above credit limit | 18 |
 | Open invoices | 1,059 |
-| Customers above limit | 18 |
-| Escalation accounts | 8 (52.10% of overdue AR) |
-| Write-off review candidates | $272,952.57 |
-| Month-to-date reconciliation difference | $0.00 |
+| Escalation accounts | 8 |
+| Financial reconciliation difference | **$0.00** |
 
-## Report pages
+### Business implications
 
-1. AR overview and credit exposure — KPI cards, aging buckets and over-limit customers.
-2. Receivables and payment trends — historical AR, DSO against an illustrative 45-day target, payment behavior and credit notes.
-3. Collections action queue — prioritized customer worklist and escalation metrics.
-4. Risk concentration by industry — heatmap and customer-level exposures.
-5. Customer and invoice detail — drill-through and common open-invoice population for gross, payments, credits and net.
-6. Financial reconciliation — opening AR, invoices, credits, cash, closing AR and control difference, with waterfall.
+- **Prioritize collections:** Eight escalation accounts represent 52.10% of overdue balances.
+- **Monitor concentration:** The five largest overdue customers account for 40.34% of overdue exposure ($671,002.99).
+- **Investigate long-outstanding balances:** Severe aging represents 32.72% of overdue AR; $272,952.57 is flagged for write-off review, not an actual write-off.
+- **Track collection efficiency:** DSO exceeds the illustrative 45-day target by 5.18 days.
+- **Maintain financial control:** The month-to-date AR roll-forward reconciles to the cent.
 
-The As-of date selector is designed to synchronize across pages; clearing it defaults to the latest supported reporting date (3 December 2026). Invoice, payment and credit activity is evaluated at the cutoff; customer credit limits and risk classifications are the current synthetic master data, not historical snapshots.
+These are analytical findings from synthetic data, not claimed real-world savings.
 
-## Final screenshots
+## Dashboard gallery
 
-Capture six new screenshots after refreshing in Desktop. Previous-edition screenshots are deliberately excluded from this archive to prevent confusion.
+### 01 — AR overview and credit exposure
 
-## Validation and documentation
-- [QA and expected balances](enhancements/QA-FINAL.md)
+The executive view above shows portfolio KPIs, aging buckets and customers exceeding approved credit limits.
+
+### 02 — Receivables and payment trends
+
+Historical AR and severe aging, DSO against target, late-payment patterns and credit note reasons.
+
+![Receivables and payment trends](screenshots/benchmark-verified/02-payment-trends.png)
+
+### 03 — Collections action queue
+
+Prioritized customer worklist with escalation tiers, overdue value, oldest days past due and credit utilization.
+
+![Collections action queue](screenshots/benchmark-verified/03-collections-queue.png)
+
+### 04 — Risk concentration by industry
+
+Conditional-formatting heatmap and customer-level exposure rankings.
+
+![Risk concentration heatmap](screenshots/benchmark-verified/04-risk-heatmap.png)
+
+### 05 — Customer and invoice detail
+
+Customer drill-through, exact open invoice count, dynamic aging and invoice-level financial breakdown.
+
+![Customer and invoice detail](screenshots/benchmark-verified/05-invoice-detail.png)
+
+### 06 — Financial reconciliation
+
+Month-to-date opening AR, invoices, signed credits, cash collected and closing AR with an explicit reconciliation control.
+
+![Financial reconciliation waterfall and control status](screenshots/benchmark-verified/06-financial-control.png)
+
+## Financial validation
+
+| Month-to-date movement (1–3 Dec 2026) | CAD |
+|:--|--:|
+| Opening AR | 4,702,568.46 |
+| Add invoices | 134,071.58 |
+| Add signed credit notes | -19,203.07 |
+| Less cash received | -231,198.47 |
+| **Closing AR** | **4,586,238.50** |
+| **Control difference** | **0.00** |
+
+Independent transaction-level checks cover eight reporting dates, risk segments and all 150 customers at the default date. The author confirmed Desktop functionality and tested customer drill-through and return navigation. The images document the pre-polish Benchmark Edition; a fresh post-polish screenshot set and independent native verification of date synchronization are not claimed.
+
+See [financial QA](enhancements/QA-FINAL.md) and [release acceptance checks](enhancements/RELEASE-QA.md).
+
+## Technical approach
+
+| Technology / skill | Application |
+|:--|:--|
+| Power BI Desktop / PBIP | Six interactive report pages, slicers and drill-through |
+| DAX | Point-in-time AR, aging, DSO, concentration, collections and reconciliation measures |
+| Power Query / M | CSV ingestion and monetary data types |
+| Semantic modeling / TMDL | Customer and calendar dimensions; invoice, payment and credit-note facts |
+| Python | Independent transaction-level validation |
+| Financial analysis | Aging, credit utilization, escalation prioritization and AR controls |
+
+The reporting date defaults to 3 December 2026 when cleared. Transactions are evaluated through the selected cutoff; credit limits and risk ratings use static synthetic master data. Thresholds and DSO targets are illustrative. The cash recovery proxy is not a standard collection effectiveness index.
+
+## Run locally
+
+1. [Download the enhanced branch ZIP](https://github.com/ridoy-roy/AR-Aging-Credit-Risk-Dashboard/archive/refs/heads/portfolio-enhancement.zip) and extract the entire archive.
+2. Follow [START_HERE.md](START_HERE.md) to configure the CSV data folder for the GitHub source.
+3. Open the PBIP project in Windows Power BI Desktop and refresh.
+4. Explore the date and customer filters, collections worklist and invoice drill-through.
+
+For independent financial checks, run `python enhancements/validate_final.py`.
+
+## Documentation
+
+- [Setup guide](START_HERE.md)
 - [DAX and methodology](enhancements/DAX-FINAL.md)
+- [Financial QA](enhancements/QA-FINAL.md)
+- [Release QA](enhancements/RELEASE-QA.md)
+- [Benchmark research](enhancements/BENCHMARK-RESEARCH.md)
 - [Change log](enhancements/CHANGELOG-FINAL.md)
-- Run `python enhancements/validate_final.py` for independent transaction-level checks.
 
-The reference arithmetic passed at eight dates, all risk categories, industries, sales representatives and all 150 customers at the default date. Report definitions and model references were statically checked. Native Power BI refresh, slicer synchronization, drill-through and rendering remain acceptance steps, not verified results.
+---
 
-All thresholds are illustrative and no production credit decisions are implied.
+**Author:** Ridoy Roy · Finance and business analytics portfolio
 
-## Benchmark Edition — business case study
-
-**Problem:** Finance staff need to identify collectible exposure, isolate severe delinquency and prioritize the highest-impact accounts.
-
-**Approach:** Point-in-time transaction model, dynamic reporting date, customer risk segmentation, historical trends and a financial control waterfall. The six report pages move from executive exposure to collections, concentration, invoice evidence and reconciliation.
-
-**Findings at 3 December 2026:** CAD 544,334.47 is more than 90 days overdue (32.72% of overdue exposure). Five customers represent CAD 671,002.99 (40.34% of overdue balances). The eight escalation accounts represent 52.10% of the overdue balance. Prioritize those accounts for review; investigate severe-aging exposure and monitor collection outcomes. These are synthetic observations, not demonstrated real-world savings.
-
-**Cash recovery:** Month-to-date cash collected is CAD 231,198.47, or 4.80% of opening balance plus current invoices and signed credits. This is a period recovery proxy, not industry-standard CEI. The period covers just 1–3 December.
-
-See [benchmark research and limitations](enhancements/BENCHMARK-RESEARCH.md).
-
-## Release acceptance status
-
-All six Benchmark Edition pages were observed in the supplied Power BI Desktop screenshots. Default-date KPI values, open-invoice detail and the zero reconciliation difference match the independent reference calculations. The release shortens measure names, clarifies the default date and labels the back control. These presentation-only changes require a fresh Desktop render; the supplied screenshots represent the pre-polish Benchmark Edition. Date changes, slicer synchronization and drill-through are not yet witnessed in Desktop. No real business outcomes are claimed.
-
-See [release QA](enhancements/RELEASE-QA.md).
-
-## Verified Benchmark Edition screenshots (pre-polish)
-
-These are the six original Desktop screenshots supplied and approved by the author. The release source has minor label refinements not shown here.
-
-### 01 ar overview
-
-![Verified Benchmark Edition 01-ar-overview.png](screenshots/benchmark-verified/01-ar-overview.png)
-
-### 02 payment trends
-
-![Verified Benchmark Edition 02-payment-trends.png](screenshots/benchmark-verified/02-payment-trends.png)
-
-### 03 collections queue
-
-![Verified Benchmark Edition 03-collections-queue.png](screenshots/benchmark-verified/03-collections-queue.png)
-
-### 04 risk heatmap
-
-![Verified Benchmark Edition 04-risk-heatmap.png](screenshots/benchmark-verified/04-risk-heatmap.png)
-
-### 05 invoice detail
-
-![Verified Benchmark Edition 05-invoice-detail.png](screenshots/benchmark-verified/05-invoice-detail.png)
-
-### 06 financial control
-
-![Verified Benchmark Edition 06-financial-control.png](screenshots/benchmark-verified/06-financial-control.png)
-
+All customer names, invoices and financial amounts are synthetic. This project is for demonstration and learning; it does not recommend production credit decisions.
