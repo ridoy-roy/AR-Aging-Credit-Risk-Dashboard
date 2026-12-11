@@ -1,0 +1,24 @@
+table aging_band
+	lineageTag: 353bb99a-256f-4add-a406-ff021bd09e8b
+
+	column Bucket
+		dataType: string
+		lineageTag: 4773d7a5-bc56-44bd-b746-d0e518ecd1fd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Bucket]
+		sortByColumn: Sort
+
+	column Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f78f23ef-e102-4aa3-9bc0-c98d424405b9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sort]
+
+	partition aging_band = calculated
+		mode: import
+		source = DATATABLE("Bucket", STRING, "Sort", INTEGER, {{"Current",1},{"1-30",2},{"31-60",3},{"61-90",4},{"90+",5}})
+

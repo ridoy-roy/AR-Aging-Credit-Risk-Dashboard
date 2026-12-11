@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-CA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_calendar","dim_customer","fact_credit_note","fact_invoice","fact_payment"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table dim_calendar
+ref table DateTableTemplate_faab536c-3f4d-4f56-ad78-f6866d3ecc50
+ref table dim_customer
+ref table LocalDateTable_1de5ce91-047d-498d-b7eb-32a06983e0a0
+ref table fact_credit_note
+ref table LocalDateTable_cf0eb4a3-3799-4337-944b-691fe8782ba4
+ref table fact_invoice
+ref table LocalDateTable_16f3ab74-af77-473e-9b21-9925aec02c9e
+ref table fact_payment
+ref table LocalDateTable_ff09ea31-f8af-45af-9e03-9c9dc10d3ee7
+ref table LocalDateTable_e37a5d0e-8c08-4ecd-bb10-66b7077e3bf9
+ref table report_date
+ref table aging_band
+ref table ar_movement
+
+ref cultureInfo en-US
+

@@ -1,0 +1,41 @@
+relationship cab25890-c0a8-4b26-b690-aee75bc72177
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customer.'Onboarding Date'
+	toColumn: LocalDateTable_1de5ce91-047d-498d-b7eb-32a06983e0a0.Date
+
+relationship 6a196483-b48b-4f9b-9695-e51b9b825d47
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_credit_note.'Credit Note Date'
+	toColumn: LocalDateTable_cf0eb4a3-3799-4337-944b-691fe8782ba4.Date
+
+relationship a5511f5b-989c-4bf4-bfe3-01004182d3a0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_invoice.'Due Date'
+	toColumn: LocalDateTable_16f3ab74-af77-473e-9b21-9925aec02c9e.Date
+
+relationship AutoDetected_e1f96452-7204-4198-9f06-7de25c38f806
+	fromColumn: fact_invoice.'Customer ID'
+	toColumn: dim_customer.'Customer ID'
+
+relationship AutoDetected_8e885ddf-d3b2-46d2-a134-2055c34c60dd
+	fromColumn: fact_credit_note.'Invoice Number'
+	toColumn: fact_invoice.'Invoice Number'
+
+relationship cdabbc3d-cc8a-4db5-877b-3de94fcebf74
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_payment.'Payment Date'
+	toColumn: LocalDateTable_ff09ea31-f8af-45af-9e03-9c9dc10d3ee7.Date
+
+relationship AutoDetected_c5c8de03-20a4-4976-a619-68fafea9b347
+	fromColumn: fact_payment.'Invoice Number'
+	toColumn: fact_invoice.'Invoice Number'
+
+relationship c7f3d904-c846-fb6c-4ffb-05fdcba47399
+	fromColumn: fact_invoice.'Invoice Date'
+	toColumn: dim_calendar.Date
+
+relationship 82af4d2e-e403-435f-80c4-3cc967d26def
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_invoice.'Last Payment Date'
+	toColumn: LocalDateTable_e37a5d0e-8c08-4ecd-bb10-66b7077e3bf9.Date
+

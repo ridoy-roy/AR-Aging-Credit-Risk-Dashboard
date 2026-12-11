@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AR Aging and Credit Risk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3ce0b403-394f-46f9-9b9e-8e9311ba4cb3"
+  }
+}

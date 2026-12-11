@@ -1,0 +1,74 @@
+table fact_payment
+	lineageTag: 547a991d-46b1-4f7d-86ed-99897523e2ea
+
+	column 'Payment ID'
+		dataType: string
+		lineageTag: d6ca93c5-047d-4ded-9054-10bc68a6e96f
+		summarizeBy: none
+		sourceColumn: Payment ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Number'
+		dataType: string
+		lineageTag: 1e9b1430-07ca-4c59-b31a-a699255a6535
+		summarizeBy: none
+		sourceColumn: Invoice Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5cadbba1-a0c3-4c4f-9589-db3a94e11f22
+		summarizeBy: none
+		sourceColumn: Payment Date
+
+		variation Variation
+			isDefault
+			relationship: cdabbc3d-cc8a-4db5-877b-3de94fcebf74
+			defaultHierarchy: LocalDateTable_ff09ea31-f8af-45af-9e03-9c9dc10d3ee7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Payment Method'
+		dataType: string
+		lineageTag: fc1a2f63-e657-4049-86fb-88ff9cbe395e
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Amount'
+		dataType: decimal
+		lineageTag: 549c7b2c-3608-466c-8593-7ff6008c0f1a
+		summarizeBy: sum
+		sourceColumn: Payment Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Payment Reference'
+		dataType: string
+		lineageTag: 9ef8eb4a-3d05-4a8d-9f0f-4544d5cc18c3
+		summarizeBy: none
+		sourceColumn: Payment Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_payment = m
+		mode: import
+		source =
+				let
+				  Snapshot = File.Contents("C:\AR-Portfolio\Data\fact_payment.csv"),
+				  Source = Csv.Document(Snapshot, [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Payment ID", type text}, {"Invoice Number", type text}, {"Payment Date", type date}, {"Payment Method", type text}, {"Payment Amount", Currency.Type}, {"Payment Reference", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,381 @@
+table fact_invoice
+	lineageTag: 370a399b-4de1-41c5-9852-d7ed41be11c7
+
+	measure 'Total Billed' = VAR d = [Reporting Date] RETURN CALCULATE(SUM(fact_invoice[Invoice Amount]), KEEPFILTERS(fact_invoice[Invoice Date] <= d))
+		formatString: #,0.00
+		lineageTag: 5194e985-5adf-43f9-877b-8580261a2639
+
+	measure 'Credit Notes $' = VAR d = [Reporting Date] RETURN CALCULATE(SUM(fact_credit_note[Credit Note Amount]), KEEPFILTERS(fact_invoice[Invoice Date] <= d), KEEPFILTERS(fact_credit_note[Credit Note Date] <= d))
+		formatString: #,0.00
+		lineageTag: 6b6e6f1b-ac10-40c8-b564-79776d699239
+
+	measure 'Net AR' = VAR g = [Total Billed] RETURN IF(ISBLANK(g), BLANK(), g + COALESCE([Credit Notes $],0) - COALESCE([Payments as of],0))
+		formatString: #,0.00
+		lineageTag: c2dfeee6-a0b5-40e6-b4e2-a24846881d25
+
+	measure 'Open Invoices' = COUNTROWS(FILTER(VALUES(fact_invoice[Invoice Number]), [Net AR] > 0.005)) + 0
+		formatString: #,0
+		lineageTag: 1409bec4-808c-4240-bff6-f32fc507b69e
+
+	measure 'Overdue Amount' = VAR d = [Reporting Date] RETURN CALCULATE([Net AR], KEEPFILTERS(fact_invoice[Due Date] < d))
+		formatString: #,0.00
+		lineageTag: 00eb0451-bc6e-42e4-9b33-abfdb576f99b
+
+	measure '% Overdue' = DIVIDE([Overdue Amount], [Net AR])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 073c1ea3-62c6-4027-a6a7-32c679b457e9
+
+	measure 'Billed Last 90 Days' = VAR d = [Reporting Date] RETURN CALCULATE(SUM(fact_invoice[Invoice Amount]), REMOVEFILTERS(dim_calendar), fact_invoice[Invoice Date] > d-90, fact_invoice[Invoice Date] <= d)
+		formatString: #,0.00
+		lineageTag: 3de0f828-7dbe-4f3c-a1fc-0e7cad0ed4c7
+
+	measure DSO = DIVIDE([Net AR], [Billed Last 90 Days]) * 90
+		lineageTag: f7970943-36ee-45d5-aa12-6f53819e505c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Over Limit' = COUNTROWS(FILTER(dim_customer, [Net AR] > dim_customer[Credit Limit]))
+		formatString: 0
+		lineageTag: 94763629-0ece-4237-a4a5-925ad2ab164d
+
+	measure 'Credit Notes %' = DIVIDE(-[Credit Notes $], [Total Billed])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5cdb17c8-d644-4386-9aac-ccdfaff51c82
+
+	measure 'Credit Utilization %' = DIVIDE([Net AR], SUM(dim_customer[Credit Limit]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f27ea462-7cba-4bb7-a6ef-1e5899fe8fc9
+
+	measure 'Total AR Trend' = VAR d = MIN(MAX(dim_calendar[Date]), [Reporting Date]) RETURN IF(MIN(dim_calendar[Date]) > [Reporting Date], BLANK(), CALCULATE(SUM(fact_invoice[Invoice Amount]), REMOVEFILTERS(dim_calendar), fact_invoice[Invoice Date] <= d) + CALCULATE(SUM(fact_credit_note[Credit Note Amount]), REMOVEFILTERS(dim_calendar), fact_invoice[Invoice Date] <= d, fact_credit_note[Credit Note Date] <= d) - CALCULATE(SUM(fact_payment[Payment Amount]), REMOVEFILTERS(dim_calendar), fact_invoice[Invoice Date] <= d, fact_payment[Payment Date] <= d))
+		formatString: #,0.00
+		lineageTag: 047f54bb-2310-4dda-b362-61f1fb9f1755
+
+	measure 'Billed Last 90 Days at Month End' = VAR d = MIN(MAX(dim_calendar[Date]), [Reporting Date]) RETURN IF(MIN(dim_calendar[Date]) > [Reporting Date],BLANK(),CALCULATE(SUM(fact_invoice[Invoice Amount]), REMOVEFILTERS(dim_calendar), fact_invoice[Invoice Date] > d-90, fact_invoice[Invoice Date] <= d))
+		formatString: #,0.00
+		lineageTag: ad01c2b6-ff35-4307-a976-996d0b8b3c09
+
+	measure 'DSO Trend' = DIVIDE([Total AR Trend], [Billed Last 90 Days at Month End]) * 90
+		lineageTag: fc9ad50a-b102-42da-b43f-aa19323fd23e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Days Late' = AVERAGEX(FILTER(VALUES(fact_invoice[Invoice Number]), NOT ISBLANK([Total Billed]) && [Net AR] <= 0.005 && [Payments as of] > 0), DATEDIFF(CALCULATE(MAX(fact_invoice[Due Date])), [Last Payment as of], DAY))
+		formatString: 0.00
+		lineageTag: 5c801550-0e35-4480-9044-007fae734ae2
+
+	measure 'On-Time Payment %' = VAR settled = FILTER(VALUES(fact_invoice[Invoice Number]), NOT ISBLANK([Total Billed]) && [Net AR] <= 0.005 && [Payments as of] > 0) RETURN DIVIDE(COUNTROWS(FILTER(settled, [Last Payment as of] <= CALCULATE(MAX(fact_invoice[Due Date])))), COUNTROWS(settled))
+		formatString: 0.00%
+		lineageTag: 273cc6f0-61ef-458e-96d5-8abf3967802c
+
+	measure 'Oldest Days Past Due' = VAR d = [Reporting Date] RETURN MAXX(FILTER(fact_invoice, fact_invoice[Due Date] < d && [Net AR] > 0.005), DATEDIFF(fact_invoice[Due Date],d,DAY))
+		formatString: 0
+		lineageTag: 7b382a1c-2868-472c-8e88-0c67deda5b58
+
+	measure 'Write-off Review' = VAR d = [Reporting Date] RETURN CALCULATE([Net AR], KEEPFILTERS(fact_invoice[Due Date] < d-365))
+		formatString: #,0.00
+		lineageTag: 25ff4e82-6a4a-4b37-953f-6225cfcecc40
+
+	measure 'Collections Priority' = IF(ISINSCOPE(dim_customer[Customer Name]), [Priority Tier], BLANK())
+		lineageTag: 14047745-05d9-4617-bce7-49813d16bf51
+
+	measure 'Over Limit Customers' = [Over Limit]
+		formatString: 0
+		lineageTag: 8e3098e2-5917-40bf-85d7-879f5c489460
+
+	measure 'Total Credit Notes' = [Credit Notes $]
+		formatString: #,0.00
+		lineageTag: c2a29051-230b-4107-925f-07102a8635d2
+
+	measure 'Credit Notes % of Billings' = [Credit Notes %]
+		formatString: 0.00%
+		lineageTag: 16e9f651-589e-4788-9be3-4a60d7b20d54
+
+	measure 'DSO Target (Illustrative)' = 45
+		formatString: 0.0
+		lineageTag: 311527b0-ff3e-4c3d-b91d-d48103aa5b0f
+
+	measure 'DSO Variance Days' = IF(ISBLANK([DSO]), BLANK(), [DSO] - [DSO Target (Illustrative)])
+		formatString: 0.0
+		lineageTag: e14f5ea9-373b-4dfb-893b-24cecc70d7ec
+
+	measure 'Credit Note Magnitude' = -[Credit Notes $]
+		formatString: #,0.00
+		lineageTag: 2199364b-5530-42b3-8451-60738698189a
+
+	measure 'Escalation Accounts' = COUNTROWS(FILTER(VALUES(dim_customer[Customer ID]), [Priority Tier] = "1 - Escalate")) + 0
+		formatString: 0
+		lineageTag: 4e696f8b-ef86-4193-b570-525086630677
+
+	measure 'Escalation Share' = DIVIDE(SUMX(FILTER(VALUES(dim_customer[Customer ID]), [Priority Tier] = "1 - Escalate"), [Overdue Amount]), [Overdue Amount])
+		formatString: 0.00%
+		lineageTag: 5f5d25d6-ead1-4ea5-8050-2f6e25a5aa7f
+
+	measure 'Credit Utilization Color' = SWITCH(TRUE(), ISBLANK([Credit Utilization %]), "#F1F5F9", [Credit Utilization %] > 1, "#FECACA", [Credit Utilization %] >= 0.8, "#FDE68A", "#DCFCE7")
+		lineageTag: 12028a4f-34df-4302-9b49-b77477f4d6ee
+
+	measure 'Priority Color' = SWITCH([Collections Priority], "1 - Escalate", "#FECACA", "2 - Call this week", "#FDE68A", "3 - Reminder", "#E0F2FE", "#F1F5F9")
+		lineageTag: 64cc74ce-7e73-4c88-9276-713c941defdb
+
+	measure 'Overdue Heat Color' = SWITCH(TRUE(), ISBLANK([Overdue Amount]), "#F1F5F9", [Overdue Amount] >= 150000, "#FCA5A5", [Overdue Amount] >= 75000, "#FDE68A", [Overdue Amount] > 0, "#D1FAE5", "#F1F5F9")
+		lineageTag: 492aa179-672a-40f9-bbad-13bcd0d95f43
+
+	measure 'Approved Credit Limit' = SUM(dim_customer[Credit Limit])
+		formatString: #,0.00
+		lineageTag: d87e4806-7982-497e-9b73-78a347adbc84
+
+	measure 'Invoice Gross' = SUMX(FILTER(VALUES(fact_invoice[Invoice Number]), [Net AR] > 0.005), [Total Billed])
+		formatString: #,0.00
+		lineageTag: 7316f76a-c40c-40f8-8a53-a672445e12fc
+
+	measure 'Invoice Payments' = SUMX(FILTER(VALUES(fact_invoice[Invoice Number]), [Net AR] > 0.005), [Payments as of])
+		formatString: #,0.00
+		lineageTag: 3ca49c2e-da0e-4640-8d20-bce6766700a4
+
+	measure 'Invoice Credits' = SUMX(FILTER(VALUES(fact_invoice[Invoice Number]), [Net AR] > 0.005), [Credit Notes $])
+		formatString: #,0.00
+		lineageTag: 0ce912b7-d352-4ddd-bd48-9f617e23333f
+
+	measure 'Reporting Date' = MAX(report_date[Date])
+		formatString: yyyy-MM-dd
+		lineageTag: 3c2082f4-cd66-4d20-84c8-56b264e9d8b0
+
+	measure 'Payments as of' = VAR d = [Reporting Date] RETURN CALCULATE(SUM(fact_payment[Payment Amount]), KEEPFILTERS(fact_invoice[Invoice Date] <= d), KEEPFILTERS(fact_payment[Payment Date] <= d))
+		formatString: #,0.00
+		lineageTag: a827f813-0b7d-4b1f-80fc-bde15469069d
+
+	measure 'DSO Target Trend' = IF(MIN(dim_calendar[Date]) <= [Reporting Date], [DSO Target (Illustrative)], BLANK())
+		formatString: 0.0
+		lineageTag: 0393a740-bbca-44f1-bf21-c58f4c1210fc
+
+	measure 'Last Payment as of' = VAR d = [Reporting Date] RETURN CALCULATE(MAX(fact_payment[Payment Date]), KEEPFILTERS(fact_payment[Payment Date] <= d))
+		formatString: yyyy-MM-dd
+		lineageTag: 69f79cd9-2afc-475b-94a5-e5658a01f1ef
+
+	measure 'Priority Tier' = SWITCH(TRUE(), [Overdue Amount] >= 50000 && [Oldest Days Past Due] > 60, "1 - Escalate", [Overdue Amount] >= 25000 || [Oldest Days Past Due] > 90, "2 - Call this week", [Overdue Amount] > 0, "3 - Reminder", "OK")
+		lineageTag: 3c152b38-30e4-425a-ac55-6a0b3f75b988
+
+	measure 'Open Invoice Net' = SUMX(FILTER(VALUES(fact_invoice[Invoice Number]), [Net AR] > 0.005), [Net AR])
+		formatString: #,0.00
+		lineageTag: 8e49c576-94e5-48e8-a41a-b8391bc8155a
+
+	measure 'Aging Bucket as of' = VAR d = [Reporting Date] VAR age = DATEDIFF(SELECTEDVALUE(fact_invoice[Due Date]), d, DAY) RETURN IF(ISINSCOPE(fact_invoice[Invoice Number]) && [Net AR] > 0.005, SWITCH(TRUE(), age<=0,"Current",age<=30,"1-30",age<=60,"31-60",age<=90,"61-90","90+"))
+		lineageTag: dd0aaf61-fae3-4c82-be66-f6c8f67ec58b
+
+	measure 'AR by Aging Bucket' = VAR d = [Reporting Date] VAR b = SELECTEDVALUE(aging_band[Sort]) RETURN IF(ISBLANK(b), [Net AR], CALCULATE([Net AR], FILTER(fact_invoice, VAR age = DATEDIFF(fact_invoice[Due Date],d,DAY) RETURN SWITCH(TRUE(),age<=0,1,age<=30,2,age<=60,3,age<=90,4,5)=b)))
+		formatString: #,0.00
+		lineageTag: 13205976-d461-4c13-b47a-a385044658c0
+
+	measure 'Period Opening AR' = VAR d = [Reporting Date] VAR b = DATE(YEAR(d),MONTH(d),1) RETURN COALESCE(CALCULATE(SUM(fact_invoice[Invoice Amount]), fact_invoice[Invoice Date] < b),0) + COALESCE(CALCULATE(SUM(fact_credit_note[Credit Note Amount]), fact_invoice[Invoice Date] < b, fact_credit_note[Credit Note Date] < b),0) - COALESCE(CALCULATE(SUM(fact_payment[Payment Amount]), fact_invoice[Invoice Date] < b, fact_payment[Payment Date] < b),0)
+		formatString: #,0.00
+		lineageTag: 6181ef60-0cf0-4e62-9a80-06e837e762d5
+
+	measure 'Period Invoice Gross' = VAR d = [Reporting Date] VAR b = DATE(YEAR(d),MONTH(d),1) RETURN COALESCE(CALCULATE(SUM(fact_invoice[Invoice Amount]), fact_invoice[Invoice Date] >= b, fact_invoice[Invoice Date] <= d),0)
+		formatString: #,0.00
+		lineageTag: 3099fae1-ea0e-47e3-bcb8-46b39ac01aba
+
+	measure 'Period Credit Notes' = VAR d = [Reporting Date] VAR b = DATE(YEAR(d),MONTH(d),1) RETURN COALESCE(CALCULATE(SUM(fact_credit_note[Credit Note Amount]), fact_invoice[Invoice Date] <= d, fact_credit_note[Credit Note Date] >= b, fact_credit_note[Credit Note Date] <= d),0)
+		formatString: #,0.00
+		lineageTag: 593dc23c-298b-4469-8a76-d362b17ee114
+
+	measure 'Period Cash Collected' = VAR d = [Reporting Date] VAR b = DATE(YEAR(d),MONTH(d),1) RETURN COALESCE(CALCULATE(SUM(fact_payment[Payment Amount]), fact_invoice[Invoice Date] <= d, fact_payment[Payment Date] >= b, fact_payment[Payment Date] <= d),0)
+		formatString: #,0.00
+		lineageTag: c0a4796b-51c6-460a-9014-963683d3ef68
+
+	measure 'Period Closing AR' = COALESCE([Net AR],0)
+		formatString: #,0.00
+		lineageTag: 2dfa248a-999c-47a5-a4ad-a1448657fb3d
+
+	measure 'Reconciliation Difference' = ROUND([Period Opening AR]+[Period Invoice Gross]+[Period Credit Notes]-[Period Cash Collected]-[Period Closing AR],2)
+		formatString: #,0.00
+		lineageTag: 82f2a2b7-adec-45b8-ab92-12aaa5d7fcd2
+
+	measure 'Reconciliation Status' = IF(ABS([Reconciliation Difference]) < 0.005, "PASS", "REVIEW")
+		lineageTag: f6b319de-93e3-498a-9d37-202bc1a98b83
+
+	measure 'AR Movement Amount' = SWITCH(SELECTEDVALUE(ar_movement[Sort]), 1,[Period Opening AR],2,[Period Invoice Gross],3,[Period Credit Notes],4,-[Period Cash Collected],BLANK())
+		formatString: #,0.00
+		lineageTag: e17c7fa9-5ffb-4618-9f39-0e51b551508d
+
+	measure 'Open Invoice Count' = FORMAT([Open Invoices], "#,0")
+		lineageTag: 8e0327c7-94cd-4f9b-9051-2f049d920c30
+
+	measure '90+ Days AR' = VAR d = [Reporting Date] RETURN CALCULATE([Net AR], KEEPFILTERS(fact_invoice[Due Date] < d-90))
+		formatString: #,0.00
+		lineageTag: 2372d6f1-76d1-4fde-a5f0-2857bdb61afd
+
+	measure '90+ Overdue %' = DIVIDE([90+ Days AR], [Overdue Amount])
+		formatString: 0.0%
+		lineageTag: 7bde16e8-be79-487c-aa1d-ab9a2ccea88d
+
+	measure 'Top 5 Overdue %' = VAR ranked = TOPN(5, ADDCOLUMNS(VALUES(dim_customer[Customer ID]), "@Overdue", [Overdue Amount]), [@Overdue], DESC, dim_customer[Customer ID], ASC) RETURN DIVIDE(SUMX(ranked, [@Overdue]), [Overdue Amount])
+		formatString: 0.0%
+		lineageTag: a6b683c5-3ec7-4a04-ba6f-0e8a4b6c5a5f
+
+	measure '90+ AR Trend' = VAR d = MIN(MAX(dim_calendar[Date]), [Reporting Date]) RETURN IF(MIN(dim_calendar[Date]) > [Reporting Date], BLANK(), CALCULATE([90+ Days AR], REMOVEFILTERS(dim_calendar), REMOVEFILTERS(report_date), TREATAS({d}, report_date[Date])))
+		formatString: #,0.00
+		lineageTag: effd0cb9-9471-473d-99c1-5b786750b480
+
+	measure 'MTD Cash Recovery Proxy' = DIVIDE([Period Cash Collected], [Period Opening AR]+[Period Invoice Gross]+[Period Credit Notes])
+		formatString: 0.0%
+		lineageTag: bde79eef-21d7-450b-9eb1-639da19b4c60
+
+	measure 'Open AR Change MTD' = [Period Closing AR]-[Period Opening AR]
+		formatString: #,0.00
+		lineageTag: b38252ab-95d0-44dc-9f6b-a8ca5283595e
+
+	column 'Invoice Number'
+		dataType: string
+		lineageTag: 4629f1cc-4475-4b25-a775-e30cf161fdc6
+		summarizeBy: none
+		sourceColumn: Invoice Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 24458673-be62-4471-9b7f-be147c9d5935
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5e6eb95e-5c72-4ac8-8df0-a24512e03c4d
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 10844f36-f88e-42a4-81f5-877837269f5f
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		variation Variation
+			isDefault
+			relationship: a5511f5b-989c-4bf4-bfe3-01004182d3a0
+			defaultHierarchy: LocalDateTable_16f3ab74-af77-473e-9b21-9925aec02c9e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Service Type'
+		dataType: string
+		lineageTag: c53585e9-6181-4d01-941d-0b0167607e09
+		summarizeBy: none
+		sourceColumn: Service Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipment Mode'
+		dataType: string
+		lineageTag: 4f2ff30e-017e-4974-9988-bb4c70cdd689
+		summarizeBy: none
+		sourceColumn: Shipment Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Amount'
+		dataType: decimal
+		lineageTag: 59815c32-3425-48aa-bec5-36eb1de42747
+		summarizeBy: sum
+		sourceColumn: Invoice Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Paid Amount' = CALCULATE(SUM(fact_payment[Payment Amount]))
+		isHidden
+		lineageTag: e8e7b957-e24b-4161-8027-256b91aa0d23
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Credit Amount' = CALCULATE(SUM(fact_credit_note[Credit Note Amount]))
+		isHidden
+		lineageTag: c56626a7-7fa9-4919-ae6d-fc32dd4acf0b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Open Balance' = fact_invoice[Invoice Amount] + fact_invoice[Credit Amount] - fact_invoice[Paid Amount]
+		isHidden
+		lineageTag: 1652e7ae-30c9-498e-9a4f-93005f5a8002
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Days Past Due' = IF(fact_invoice[Open Balance] > 0.005, DATEDIFF(fact_invoice[Due Date], DATE(2026,12,3), DAY))
+		isHidden
+		formatString: 0
+		lineageTag: 0a4784e7-21a9-4a62-96de-183d456e86f8
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Aging Bucket' = SWITCH(TRUE(), ISBLANK(fact_invoice[Days Past Due]), "Paid", fact_invoice[Days Past Due] <= 0, "Current", fact_invoice[Days Past Due] <= 30, "1-30", fact_invoice[Days Past Due] <= 60, "31-60", fact_invoice[Days Past Due] <= 90, "61-90", "90+")
+		isHidden
+		lineageTag: 416bce5e-8512-4fce-8b8d-67dd07922984
+		summarizeBy: none
+		sortByColumn: 'Aging Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Aging Sort' = SWITCH(TRUE(), ISBLANK(fact_invoice[Days Past Due]), 6, fact_invoice[Days Past Due] <= 0, 1, fact_invoice[Days Past Due] <= 30, 2, fact_invoice[Days Past Due] <= 60, 3, fact_invoice[Days Past Due] <= 90, 4, 5)
+		isHidden
+		formatString: 0
+		lineageTag: 486fc4f2-ce35-4273-9b35-7b947c981a08
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Payment Date' = CALCULATE(MAX(fact_payment[Payment Date]))
+		isHidden
+		formatString: General Date
+		lineageTag: c18b8a37-04d2-42d1-baf6-bd9046c28a6c
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 82af4d2e-e403-435f-80c4-3cc967d26def
+			defaultHierarchy: LocalDateTable_e37a5d0e-8c08-4ecd-bb10-66b7077e3bf9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days to Pay' = IF(fact_invoice[Open Balance] <= 0.005 && fact_invoice[Paid Amount] > 0, DATEDIFF(fact_invoice[Invoice Date], fact_invoice[Last Payment Date], DAY))
+		isHidden
+		formatString: 0
+		lineageTag: 5b640b23-e7f6-44a1-834c-a45f97fd6529
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_invoice = m
+		mode: import
+		source =
+				let
+				  Snapshot = File.Contents("C:\AR-Portfolio\Data\fact_invoice.csv"),
+				  Source = Csv.Document(Snapshot, [Delimiter = ",", Columns = 7, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Invoice Number", type text}, {"Customer ID", type text}, {"Invoice Date", type date}, {"Due Date", type date}, {"Service Type", type text}, {"Shipment Mode", type text}, {"Invoice Amount", Currency.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
