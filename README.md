@@ -101,7 +101,7 @@ The reporting date defaults to 3 December 2026 when cleared. Transactions are ev
 
 ## Run locally
 
-1. [Download the enhanced branch ZIP](https://github.com/ridoy-roy/AR-Aging-Credit-Risk-Dashboard/archive/refs/heads/portfolio-enhancement.zip) and extract the entire archive.
+1. [Download the project ZIP](https://github.com/ridoy-roy/AR-Aging-Credit-Risk-Dashboard/archive/refs/heads/main.zip) and extract the entire archive.
 2. Follow [START_HERE.md](START_HERE.md) to configure the CSV data folder for the GitHub source.
 3. Open the PBIP project in Windows Power BI Desktop and refresh.
 4. Explore the date and customer filters, collections worklist and invoice drill-through.
@@ -124,5 +124,7 @@ For independent financial checks, run `python enhancements/validate_final.py`.
 **Ridoy Roy** · Accounting, Finance & Data Analytics
 
 [LinkedIn](https://www.linkedin.com/in/royridoy/) · [GitHub](https://github.com/ridoy-roy) · [Upwork](https://www.upwork.com/freelancers/~019bbdcbb7845cbf1f?viewMode=1)
+
+AI tools assisted with synthetic data generation, development, troubleshooting and validation documentation.
 
 All customer names, invoices and financial amounts are synthetic. This project is for demonstration and learning; it does not recommend production credit decisions.
