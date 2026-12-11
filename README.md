@@ -123,6 +123,6 @@ For independent financial checks, run `python enhancements/validate_final.py`.
 
 **Ridoy Roy** · Accounting, Finance & Data Analytics
 
-[LinkedIn](https://www.linkedin.com/in/royridoy/) · [GitHub](https://github.com/ridoy-roy)
+[LinkedIn](https://www.linkedin.com/in/royridoy/) · [GitHub](https://github.com/ridoy-roy) · [Upwork](https://www.upwork.com/freelancers/~019bbdcbb7845cbf1f?viewMode=1)
 
 All customer names, invoices and financial amounts are synthetic. This project is for demonstration and learning; it does not recommend production credit decisions.
